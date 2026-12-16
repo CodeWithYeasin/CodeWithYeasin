@@ -1,0 +1,75 @@
+{
+  "username": "CodeWithYeasin",
+  "name": "YEASIN ARAFAT",
+  "role": "Final-year CSE undergrad · AI, ML & cybersecurity",
+  "location": "Bangladesh",
+
+  "avatar": {
+    "source": "github",
+    "crop": { "x": 0.12, "y": 0.06, "size": 0.78 }
+  },
+
+  "about": [
+    { "message": "researching RetiVerify: diabetic retinopathy screening", "when": "today" },
+    { "message": "learning LLM-guided search for xv6 heap allocators", "when": "this semester" },
+    { "message": "shipped the BhashaLLM paper, now on IEEE Xplore (IS'26)", "when": "Oct 2026" },
+    { "message": "init: hello_world.c on a secondhand laptop", "when": "day one" }
+  ],
+
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "C", "icon": "c" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "TensorFlow", "icon": "tensorflow" },
+    { "name": "scikit-learn", "icon": "scikitlearn" },
+    { "name": "OpenCV", "icon": "opencv" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "PostgreSQL", "icon": "postgresql" }
+  ],
+
+  "projects": {
+    "_help": "Every public repo you own shows up by itself, newest push first. Repos listed in 'pinned' go first and get a pin mark. Put repo names in 'exclude' to hide them. 'descriptions' and 'tags' fill in for repos that have none on GitHub.",
+    "pinned": [
+      "Reviva",
+      "Everything-VideoEditing-Skill-EVS",
+      "xv6-evolve-alloc",
+      "bhashallm_handwriting_recognition_system"
+    ],
+    "exclude": ["CodeWithYeasin", "-ai-social-contract-advisor-1.0.0-dev"],
+    "includeForks": false,
+    "includeArchived": false,
+    "max": 0,
+    "descriptions": {
+      "FabricDefectDetection": "Fabric defect detection model, deployed on Hugging Face Spaces.",
+      "Image-forgry-detection-and-localization": "Detecting and localizing Stable Diffusion inpainting forgeries.",
+      "bhashallm_handwriting_recognition_system": "BhashaLLM: Bangla handwriting recognition (IEEE IS'26)."
+    },
+    "tags": {}
+  },
+
+  "links": [
+    { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/im.arafat_yeasin/" },
+    { "type": "github", "label": "GitHub", "url": "https://github.com/CodeWithYeasin" },
+    { "type": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/md-yeasin-arafat-b23484343" },
+    { "type": "email", "label": "Email", "url": "mailto:codewithyeasin@gmail.com" }
+  ],
+
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "text2": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "text2": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

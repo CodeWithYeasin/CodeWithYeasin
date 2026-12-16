@@ -1,0 +1,30 @@
+{
+  "_note": "Used only when profile/data/github.json is missing (for example on your own computer without a token). Cards drawn from this show a 'Sample data' label. The daily GitHub Action replaces it with real numbers.",
+  "stats": { "commits": 240, "pullRequests": 12, "issues": 6, "stars": 8, "repos": 17, "followers": 10 },
+  "languages": [
+    { "name": "TypeScript", "size": 380 },
+    { "name": "Python", "size": 260 },
+    { "name": "Jupyter Notebook", "size": 150 },
+    { "name": "C", "size": 90 },
+    { "name": "HTML", "size": 70 },
+    { "name": "C++", "size": 30 },
+    { "name": "Shell", "size": 20 }
+  ],
+  "repos": [
+    { "name": "taskflow-sqa-testing", "language": "HTML", "description": null, "pushedAt": "2026-12-05T12:13:10Z" },
+    { "name": "agent-reach-router-skill", "language": "Shell", "description": "Skill version of Agent Reach which can watch your reel link real data from instagram and Facebook", "pushedAt": "2026-11-11T06:04:23Z" },
+    { "name": "Image-forgry-detection-and-localization", "language": "Jupyter Notebook", "description": null, "pushedAt": "2026-11-02T13:16:14Z" },
+    { "name": "Everything-VideoEditing-Skill-EVS", "language": "Python", "description": "Turn your Claude , Codex ,Gemini Cli into Video Editor Tool", "pushedAt": "2026-10-24T05:08:41Z" },
+    { "name": "xv6-evolve-alloc", "language": "C", "description": "LLM-guided evolutionary search for free-list placement and coalescing policies in the xv6 user heap allocator, evaluated on held-out workloads with ablation analysis.", "pushedAt": "2026-10-21T23:57:49Z" },
+    { "name": "Reviva", "language": "TypeScript", "description": "Bring old & blurry photos and videos back to life — AI photo & video enhancer", "pushedAt": "2026-10-19T07:27:44Z" },
+    { "name": "FabricDefectDetection", "language": "Jupyter Notebook", "description": null, "pushedAt": "2026-10-19T07:23:10Z" },
+    { "name": "SweatFit-AI", "language": "JavaScript", "description": null, "pushedAt": "2026-10-11T18:59:31Z" },
+    { "name": "loopify", "language": "Shell", "description": "SKILL that turns plain task and prompt to Loop Engineering", "pushedAt": "2026-10-11T18:50:41Z" },
+    { "name": "PLANT-X", "language": "C++", "description": "PLANT-X smart plant health monitor", "pushedAt": "2026-09-19T10:36:03Z" },
+    { "name": "DocuMind-AI-Verified-Multimodal-Document-Reasoning-System", "language": "Python", "description": "DocuMind AI: Verified Multimodal Document Reasoning System", "pushedAt": "2026-04-21T17:15:16Z" },
+    { "name": "web-store", "language": "TypeScript", "description": null, "pushedAt": "2026-04-19T19:00:59Z" },
+    { "name": "AI_Social_Contract_Advisor", "language": "TypeScript", "description": null, "pushedAt": "2026-02-02T19:26:27Z" },
+    { "name": "bhashallm_handwriting_recognition_system", "language": "TypeScript", "description": null, "pushedAt": "2025-12-09T00:38:23Z" },
+    { "name": "contract-risk-mini", "language": "TypeScript", "description": null, "pushedAt": "2025-08-12T13:15:01Z" }
+  ]
+}
