@@ -42,11 +42,11 @@
 
 <!-- ═══════════════ HUD ═══════════════ -->
 <!--START_SECTION:hud-->
-<img src="https://img.shields.io/badge/LV-11-FFB000?style=for-the-badge&labelColor=0D1117&logo=gamejolt&logoColor=white" alt="lv" />
-<img src="https://img.shields.io/badge/XP-1,583-A78BFA?style=for-the-badge&labelColor=0D1117" alt="xp" />
+<img src="https://img.shields.io/badge/LV-12-FFB000?style=for-the-badge&labelColor=0D1117&logo=gamejolt&logoColor=white" alt="lv" />
+<img src="https://img.shields.io/badge/XP-1,613-A78BFA?style=for-the-badge&labelColor=0D1117" alt="xp" />
 <img src="https://img.shields.io/badge/STREAK-1d-F87171?style=for-the-badge&labelColor=0D1117&logo=fireship&logoColor=white" alt="streak" />
 <img src="https://img.shields.io/badge/QUESTS-17-4ADE80?style=for-the-badge&labelColor=0D1117&logo=github&logoColor=white" alt="quests" />
-<img src="https://img.shields.io/badge/STARS-1-22D3EE?style=for-the-badge&labelColor=0D1117&logo=apachespark&logoColor=white" alt="stars" />
+<img src="https://img.shields.io/badge/STARS-2-22D3EE?style=for-the-badge&labelColor=0D1117&logo=apachespark&logoColor=white" alt="stars" />
 <!--END_SECTION:hud-->
 
 <img src="https://komarev.com/ghpvc/?username=CodeWithYeasin&label=PLAYERS%20MET&color=ffb000&style=for-the-badge" alt="visitors" />
@@ -59,7 +59,7 @@
 <div align="center">
 
 <!--START_SECTION:save-->
-<img src="assets/hud.svg?v=202612230954" alt="save file — LV 11, 1,583 XP, 1 day streak" width="100%" />
+<img src="assets/hud.svg?v=202612231338" alt="save file — LV 12, 1,613 XP, 1 day streak" width="100%" />
 <!--END_SECTION:save-->
 
 </div>
@@ -340,10 +340,10 @@ third-party stats service to rate-limit me into a broken image.
 <div align="center">
 
 <!--START_SECTION:cards-->
-<img src="assets/stats.svg?v=202612230954" alt="scoreboard: 96 commits, 5 pull requests, 17 repos, 1 stars" width="48%" />
-<img src="assets/languages.svg?v=202612230954" alt="languages by share of code" width="48%" />
+<img src="assets/stats.svg?v=202612231338" alt="scoreboard: 98 commits, 5 pull requests, 17 repos, 2 stars" width="48%" />
+<img src="assets/languages.svg?v=202612231338" alt="languages by share of code" width="48%" />
 
-<img src="assets/activity.svg?v=202612230954" alt="commit heatmap for the last 12 months — 111 contributions, 1 day current streak" width="100%" />
+<img src="assets/activity.svg?v=202612231338" alt="commit heatmap for the last 12 months — 113 contributions, 1 day current streak" width="100%" />
 <!--END_SECTION:cards-->
 
 </div>
