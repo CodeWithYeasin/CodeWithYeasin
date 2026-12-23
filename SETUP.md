@@ -4,8 +4,13 @@ Everything here goes in the repo **`CodeWithYeasin/CodeWithYeasin`** (public, na
 must match your username exactly). Files:
 
 ```
-game/index.html                     ← THE GAME. one file, no dependencies
-game/preview.gif                    ← the animated preview shown in the README
+game/index.html                     ← THE GAME: page, menus and styles
+game/content.js                     ← every word in the game. edit this one
+game/game.js                        ← the game itself (plain JavaScript, no build step)
+game/lib/three.min.js               ← three.js, bundled so nothing loads from a CDN
+game/fonts/*.woff2                  ← Anek Bangla, for English and Bangla text
+game/preview.webp                   ← the animated preview shown in the README
+game/cover.jpg                      ← picture shown when the game link is shared
 game/test.mjs                       ← Playwright playthrough test (optional)
 README-game.md                      ← the profile itself
 scripts/update_stats.py             ← XP engine (real GitHub stats → RPG numbers)
@@ -54,7 +59,7 @@ keeps working whichever name you land on.
 
 ## 1.5 · Put the game online (this is the important one)
 
-The game is one self-contained HTML file. To get a real URL:
+The game is a plain static page. To get a real URL:
 
 Repo → **Settings → Pages** → *Source: Deploy from a branch* → branch `main`, folder `/ (root)` → **Save**.
 
@@ -68,16 +73,17 @@ That's the exact URL the README's **▶ PLAY NOW** button already points at. To 
 it locally before pushing, just double-click `game/index.html` — it runs off the
 filesystem, no server needed.
 
-**What the game is:** a top-down pixel RPG. Five rooms — Origin Wing, Arcane Tower,
-Shadow Keep, The Forge, and the Beacon. Every terminal you read tells the visitor
-something real about you. Read all three terminals in a wing and its data shard
-appears; collect four shards and the north gate opens to the ending screen, which is
-where your contact links live. Arrow keys / WASD, `E` to talk, touch controls on phones.
+**What the game is:** *Night Shift*, a 3D driving game. It is 3 am, the contribution
+graph is dark, and the visitor drives a Dhaka CNG across it; every square the wheels
+touch lights up. Four districts, in any order: **Origin** (collect five keys),
+**Arcane** (write the letter ব by driving over it), **Shadow** (ram six bugs) and
+**Forge** (five gates, one per project). Finishing all four opens the tower in the
+middle, the sun comes up, and the ending screen shows your contact links.
+Arrow keys / WASD, `Space` to boost, `R` if stuck, `M` for sound, touch controls on phones.
 
-**Where the writing lives:** `game/index.html`, in the `ENTITIES` array — look for the
-`✏️ EDIT ME` comment. Each entry has a `name` and a `pages` array; each page is one
-dialogue box. `<b>bold</b>` renders gold, `<i>italic</i>` renders cyan. The two
-`FORGE — PROJECT` entries are placeholders — put real projects there.
+**Where the writing lives:** `game/content.js`. The `lines` in each district pop up one
+at a time while playing, the `card` opens when the district is finished, and
+`forge.projects` is the list of gates: name, one sentence, link.
 
 To re-run the automated playthrough after you edit it:
 
@@ -172,7 +178,7 @@ the choice parser handles messy input, and the README markers still match.
 
 | Where | What |
 |:--|:--|
-| **`game/index.html` → `ENTITIES`** | **The game's dialogue. Highest impact — this is what visitors actually read.** |
+| **`game/content.js`** | **Every word in the game. Highest impact — this is what visitors actually read.** |
 | `ACT I` | Your real origin story — the specific one, not the generic one |
 | `ACT I` base stats | Tune them honestly; honest is more impressive than maxed |
 | `ACT II` skill tree | Move nodes between `:::done` / `:::active` / `:::locked` |

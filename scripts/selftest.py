@@ -103,9 +103,9 @@ days = [{"contributionCount": c} for c in [0, 3, 2, 0, 1, 1, 1, 1, 0]]
 print("streaks:", xp.streaks(days))
 
 # 7. marker replacement against the real README
-readme = os.path.join(os.path.dirname(__file__), "..", "README-game.md")
+readme = os.path.join(os.path.dirname(__file__), "..", "README.md")
 text = open(readme, encoding="utf-8").read()
-for key in ("hud", "xp"):
+for key in ("hud", "save", "cards"):
     pat = re.compile(rf"(<!--START_SECTION:{key}-->)(.*?)(<!--END_SECTION:{key}-->)", re.DOTALL)
     if not pat.search(text):
         fail.append(f"README missing marker pair: {key}")

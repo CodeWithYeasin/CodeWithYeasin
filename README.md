@@ -12,7 +12,7 @@
 <!-- This block is drawn by profile/render.mjs. Edit profile/config.json instead of this part. -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=b58a92f5"><img src="profile/cards/header-light.svg?v=b58a92f5" alt="YEASIN ARAFAT: Final-year CSE undergrad · AI, ML &amp; cybersecurity" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=cb01ceda"><img src="profile/cards/header-light.svg?v=cb01ceda" alt="YEASIN ARAFAT: Final-year CSE undergrad · AI, ML &amp; cybersecurity" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=10ce0513"><img src="profile/cards/about-light.svg?v=10ce0513" alt="About me, as a git log" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=a1219e01"><img src="profile/cards/stack-light.svg?v=a1219e01" alt="My stack" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=b724a7eb"><img src="profile/cards/stats-light.svg?v=b724a7eb" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=6469f0a5"><img src="profile/cards/languages-light.svg?v=6469f0a5" alt="Languages" width="49%"></picture>
@@ -62,20 +62,6 @@
 <img src="assets/hud.svg?v=202612222258" alt="save file — LV 11, 1,568 XP, 1 day streak" width="100%" />
 <!--END_SECTION:save-->
 
-<!--START_SECTION:xp-->
-```text
-   HP  ████████████████░░░░░░░░░   62/100   sleep_scheduler still unpatched
-   MP  ██████████████████░░░░░░░   73/100   7 languages in the spellbook
-   XP  ░░░░░░░░░░░░░░░░░░░░░░░░░  LV 4 → 5   ·   8 / 1,200 XP
-
-   commits 96   ·   PRs 4   ·   issues 0   ·   reviews 0
-   repos 10   ·   stars 1   ·   forks 0   ·   party 1
-   best streak 3d   ·   last 30 days 14 contributions
-
-   ▸ autosaved 18 Aug 2026 · 07:43 UTC
-```
-<!--END_SECTION:xp-->
-
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:FFB000,100:0D1117&height=3&section=header" width="100%" />
@@ -84,18 +70,19 @@
 
 ## ▶ `THIS PROFILE IS A GAME. GO PLAY IT.`
 
-**A real pixel RPG in your browser.** Walk around with the arrow keys, read the terminals,
-collect four data shards, open the north gate. Everything you learn in there is true.
+**A real 3D driving game in your browser.** It's 3 am and my contribution graph is dark.
+Take a Dhaka CNG out, light it up square by square, and wake four districts before sunrise.
+Everything you learn in there is true.
 
 <a href="https://codewithyeasin.github.io/CodeWithYeasin/game/">
-  <img src="game/preview.gif" alt="YEASIN.EXE — THE ARCHIVE, gameplay preview" width="88%" />
+  <img src="game/preview.webp" alt="YEASIN.EXE: Night Shift, gameplay preview" width="88%" />
 </a>
 
 <a href="https://codewithyeasin.github.io/CodeWithYeasin/game/">
 <img src="https://img.shields.io/badge/%E2%96%B6%20PLAY%20NOW-YEASIN.EXE-FFB000?style=for-the-badge&labelColor=0D1117&logo=itchdotio&logoColor=FFB000" height="46" alt="play now" />
 </a>
 
-`↑ ↓ ← →` or `WASD` to move &nbsp;·&nbsp; `E` to talk &nbsp;·&nbsp; works on phones too
+`↑ ↓ ← →` or `WASD` to drive &nbsp;·&nbsp; `Space` to boost &nbsp;·&nbsp; works on phones too
 
 </div>
 
@@ -374,7 +361,7 @@ third-party stats service to rate-limit me into a broken image.
 
 ## 🕹️ `ACT VIII` — SIDE QUEST: THE 3AM INCIDENT
 
-The browser RPG up top is the main campaign. This is the side quest: a text
+The driving game up top is the main campaign. This is the side quest: a text
 adventure that runs **entirely inside GitHub Issues**. Open an issue, pick a letter,
 and a bot renders the next scene until you hit one of six endings. Two lives.
 

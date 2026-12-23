@@ -24,6 +24,8 @@ const sample = JSON.parse(await readFile(join(here, 'sample.json'), 'utf8'));
 const dataPath = join(here, 'data', 'github.json');
 const live = existsSync(dataPath) ? JSON.parse(await readFile(dataPath, 'utf8')) : null;
 const isSample = !live;
+// `node profile/render.mjs header` redraws just the named cards and leaves the rest alone
+const only = process.argv.slice(2);
 
 const W = 1280; // full width
 const HW = 630; // half width
@@ -289,8 +291,20 @@ function title(x, y, main, sub) {
 }
 
 // ---------------------------------------------------------------- 1. header
-// the profile photo redrawn as a 40x40 grid of squares in the accent shades
+// The portrait, one pixel per square. profile/portrait.png is a ready-made sprite (grey = shade,
+// transparent = empty square). Delete it to fall back to an automatic 40x40 version of avatar.jpg.
+const SHADES = 9;
 async function faceGrid() {
+  const sprite = join(here, 'portrait.png');
+  if (existsSync(sprite)) {
+    const { data: px, info } = await sharp(sprite).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const levels = new Int8Array(info.width * info.width);
+    for (let i = 0; i < levels.length; i++) {
+      const o = i * info.channels;
+      levels[i] = px[o + info.channels - 1] < 128 ? -1 : Math.min(SHADES - 1, Math.floor((px[o] / 256) * SHADES));
+    }
+    return { N: info.width, levels };
+  }
   const N = 40;
   const crop = config.avatar?.crop ?? { x: 0, y: 0, size: 1 };
   const meta = await sharp(join(here, 'avatar.jpg')).metadata();
@@ -336,17 +350,20 @@ async function faceGrid() {
   for (let i = 0; i < N * N; i++) {
     if (bg[i]) { levels[i] = -1; continue; }
     const v = Math.min(1, Math.max(0, (lum[i] - lo) / Math.max(0.05, hi - lo)));
-    levels[i] = Math.min(6, Math.floor(v * 7)); // 0 = darkest, 6 = lightest
+    levels[i] = Math.min(SHADES - 1, Math.floor(v * SHADES)); // 0 = darkest
   }
   return { N, levels };
 }
 
 async function header(t, face) {
-  const h = 420;
+  const h = 464;
   const T = 13;
-  // light: dark pixels get the deepest red. dark: bright pixels get the brightest red.
-  const shades = t.mode === 'light' ? ramp([t.sq[1], t.sq[2], t.sq[3], t.sq[4]], 7).reverse() : ramp([t.sq[1], t.sq[2], t.sq[3], t.sq[4]], 7);
-  let css = shades.map((c, i) => `.f${i}{fill:${c}}`).join('');
+  // shadows to highlights, with one extra step past the deepest and the brightest red
+  const shades = t.mode === 'light'
+    ? ramp([mix(t.sq[4], t.text, 0.45), t.sq[4], t.sq[3], t.sq[2], mix(t.sq[1], t.card, 0.2)], SHADES)
+    : ramp([t.sq[1], t.sq[2], t.sq[3], t.sq[4], mix(t.sq[4], t.text, 0.5)], SHADES);
+  let css = '.fp{stroke-width:1.2;stroke-linejoin:round}';
+  css += [...shades.map((c, i) => [`f${i}`, c]), ['fe', t.sq[0]]].map(([k, c]) => `.${k}{fill:${c};stroke:${c}}`).join('');
   css += popCss('pp', T);
   css += popCss('rc', T, { inLen: 3, outAt: 34, outLen: 8, to: 'opacity:1;transform:none' }) + '.rc{opacity:0}';
   css += popCss('nm', T, { inAt: 36, inLen: 5 });
@@ -354,14 +371,19 @@ async function header(t, face) {
   css += popCss('fd', T, { inAt: 40, inLen: 6, from: 'opacity:0;transform:translateY(8px)', to: 'opacity:1;transform:none' });
 
   let body = '';
-  // face
+  // face: squares are drawn as one path per shade, in small blocks that pop in from the centre
   const { N, levels } = face;
-  const P = 8.5, S = 7.4, fx = PAD, fy = 40;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const lv = levels[y * N + x];
-    const cls = lv < 0 ? 'l0' : `f${lv}`;
-    const dist = Math.hypot(x - N / 2, y - N / 2) / (N / 2);
-    body += `<rect class="pp ${cls}" x="${r2(fx + x * P)}" y="${r2(fy + y * P)}" width="${S}" height="${S}" rx="1.6" ${dl(dist * 1.6)}/>`;
+  const box = 384, B = 4;
+  const P = box / N, S = P * 0.86 - 1.2, fx = PAD, fy = (h - box) / 2;
+  for (let by = 0; by < N; by += B) for (let bx = 0; bx < N; bx += B) {
+    const paths = {};
+    for (let y = by; y < Math.min(N, by + B); y++) for (let x = bx; x < Math.min(N, bx + B); x++) {
+      const lv = levels[y * N + x];
+      const cls = lv < 0 ? 'fe' : `f${lv}`;
+      paths[cls] = (paths[cls] ?? '') + `M${r2(fx + x * P + 0.6)} ${r2(fy + y * P + 0.6)}h${r2(S)}v${r2(S)}h-${r2(S)}z`;
+    }
+    const dist = Math.hypot(bx + B / 2 - N / 2, by + B / 2 - N / 2) / (N / 2);
+    body += `<g class="pp fp" ${dl(dist * 1.6)}>${Object.entries(paths).map(([c, d]) => `<path class="${c}" d="${d}"/>`).join('')}</g>`;
   }
 
   // name grid
@@ -370,7 +392,7 @@ async function header(t, face) {
   const rows = lines.length === 2 ? 17 : 11;
   const GP = 15, GS = 12.4;
   const gx = W - PAD - cols * GP + (GP - GS);
-  const gy = 40;
+  const gy = Math.round((h - rows * GP - 80) / 2);
   const lit = new Set();
   lines.forEach((line, li) => {
     const lineCols = line.length * 6 - 1;
@@ -742,7 +764,7 @@ async function footer(t) {
 }
 
 // ---------------------------------------------------------------- write everything
-await rm(cardsDir, { recursive: true, force: true });
+if (!only.length) await rm(cardsDir, { recursive: true, force: true });
 await mkdir(cardsDir, { recursive: true });
 
 const face = await faceGrid();
@@ -750,6 +772,7 @@ const list = projectList();
 const written = {}; // base name -> { light, dark, v }
 
 async function both(name, fn) {
+  if (only.length && !only.includes(name)) return;
   const out = {};
   for (const mode of ['light', 'dark']) {
     const svg = await fn(theme(mode));
@@ -770,6 +793,16 @@ for (const r of list) await both(`project-${slug(r.name)}`, (t) => projectCard(t
 const links = (config.links ?? []).slice(0, 4);
 for (const [i, l] of links.entries()) await both(`link-${slug(l.type || l.label)}`, (t) => linkCard(t, l, i));
 await both('footer', footer);
+
+// ---------------------------------------------------------------- partial run: bump ?v= and stop
+if (only.length) {
+  const path = join(root, 'README.md');
+  let text = await readFile(path, 'utf8');
+  for (const [name, { v }] of Object.entries(written)) text = text.replace(new RegExp(`(cards/${name}-(?:dark|light)\\.svg\\?v=)[0-9a-f]+`, 'g'), `$1${v}`);
+  await writeFile(path, text);
+  console.log(`render: ${Object.keys(written).join(', ') || 'no matching card'}. Everything else left as it was.`);
+  process.exit(0);
+}
 
 // ---------------------------------------------------------------- README block
 const pic = (name, alt, width, href) => {
