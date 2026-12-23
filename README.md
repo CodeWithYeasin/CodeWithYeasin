@@ -12,7 +12,7 @@
 <!-- This block is drawn by profile/render.mjs. Edit profile/config.json instead of this part. -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=cb01ceda"><img src="profile/cards/header-light.svg?v=cb01ceda" alt="YEASIN ARAFAT: Final-year CSE undergrad · AI, ML &amp; cybersecurity" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=6b4ccb32"><img src="profile/cards/header-light.svg?v=6b4ccb32" alt="YEASIN ARAFAT: Final-year CSE undergrad · AI, ML &amp; DL, Full stack software developer" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=10ce0513"><img src="profile/cards/about-light.svg?v=10ce0513" alt="About me, as a git log" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=a1219e01"><img src="profile/cards/stack-light.svg?v=a1219e01" alt="My stack" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=b724a7eb"><img src="profile/cards/stats-light.svg?v=b724a7eb" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=6469f0a5"><img src="profile/cards/languages-light.svg?v=6469f0a5" alt="Languages" width="49%"></picture>

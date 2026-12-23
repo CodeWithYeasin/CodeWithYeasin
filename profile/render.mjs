@@ -392,7 +392,8 @@ async function header(t, face) {
   const rows = lines.length === 2 ? 17 : 11;
   const GP = 15, GS = 12.4;
   const gx = W - PAD - cols * GP + (GP - GS);
-  const gy = Math.round((h - rows * GP - 80) / 2);
+  const roles = config.role.split('\n'), roleGap = 33;          // "\n" in config.json starts a second line
+  const gy = Math.round((h - rows * GP - 80 - (roles.length - 1) * roleGap) / 2);
   const lit = new Set();
   lines.forEach((line, li) => {
     const lineCols = line.length * 6 - 1;
@@ -424,11 +425,11 @@ async function header(t, face) {
     `<g clip-path="url(#nameclip)"><rect class="sw" x="${gx}" y="${gy}" width="220" height="${rows * GP}" fill="url(#sweep)" transform="skewX(-18)"/></g>`;
 
   const tx = gx;
-  const ty = gy + rows * GP + 46;
-  body += `<g class="fd" ${dl(0.4)}><text x="${tx}" y="${ty}" font-size="24" class="b">${esc(config.role)}</text></g>`;
+  const ty0 = gy + rows * GP + 46, ty = ty0 + (roles.length - 1) * roleGap;
+  roles.forEach((line, i) => { body += `<g class="fd" ${dl(0.4 + i * 0.15)}><text x="${tx}" y="${ty0 + i * roleGap}" font-size="24" class="b">${esc(line)}</text></g>`; });
   body += `<g class="fd" ${dl(0.7)}><rect x="${tx}" y="${ty + 20}" width="12" height="12" rx="2.5" class="l3"/><text x="${tx + 22}" y="${ty + 31}" font-size="17" class="t2">${esc(config.location)}  ·  @${esc(config.username)}</text></g>`;
 
-  return svgDoc({ w: W, h, t, css, body, label: `${config.name}: ${config.role}, ${config.location}` });
+  return svgDoc({ w: W, h, t, css, body, label: `${config.name}: ${roles.join(', ')}, ${config.location}` });
 }
 
 // ---------------------------------------------------------------- 2. about (git log)
@@ -818,7 +819,7 @@ lines.push('<!--SQUARES:START-->');
 lines.push('<!-- This block is drawn by profile/render.mjs. Edit profile/config.json instead of this part. -->');
 lines.push('<div align="center">');
 lines.push('');
-lines.push(pic('header', `${config.name}: ${config.role}`, '100%'));
+lines.push(pic('header', `${config.name}: ${config.role.replaceAll('\n', ', ')}`, '100%'));
 lines.push(pic('about', 'About me, as a git log', '100%'));
 lines.push(pic('stack', 'My stack', '100%'));
 lines.push(pic('stats', 'GitHub stats', '49%') + ' ' + pic('languages', 'Languages', '49%'));
