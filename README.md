@@ -59,7 +59,7 @@
 <div align="center">
 
 <!--START_SECTION:save-->
-<img src="assets/hud.svg?v=202612240556" alt="save file — LV 12, 1,613 XP, 1 day streak" width="100%" />
+<img src="assets/hud.svg?v=202612241343" alt="save file — LV 12, 1,613 XP, 1 day streak" width="100%" />
 <!--END_SECTION:save-->
 
 </div>
@@ -340,10 +340,10 @@ third-party stats service to rate-limit me into a broken image.
 <div align="center">
 
 <!--START_SECTION:cards-->
-<img src="assets/stats.svg?v=202612240556" alt="scoreboard: 98 commits, 5 pull requests, 17 repos, 2 stars" width="48%" />
-<img src="assets/languages.svg?v=202612240556" alt="languages by share of code" width="48%" />
+<img src="assets/stats.svg?v=202612241343" alt="scoreboard: 98 commits, 5 pull requests, 17 repos, 2 stars" width="48%" />
+<img src="assets/languages.svg?v=202612241343" alt="languages by share of code" width="48%" />
 
-<img src="assets/activity.svg?v=202612240556" alt="commit heatmap for the last 12 months — 113 contributions, 1 day current streak" width="100%" />
+<img src="assets/activity.svg?v=202612241343" alt="commit heatmap for the last 12 months — 113 contributions, 1 day current streak" width="100%" />
 <!--END_SECTION:cards-->
 
 </div>
