@@ -1,6 +1,9 @@
-// Draws every profile card twice (light and dark) into profile/cards/ and writes the
-// card block at the top of README.md (between the SQUARES markers). Everything else in
-// README.md is left exactly as it is.
+// Draws every profile card twice (light and dark) into profile/cards/ and writes two parts
+// of README.md: the cards at the top (between the SQUARES markers) and the Quest Log table
+// (between the QUESTS markers). Everything else in README.md is left exactly as it is.
+//
+//   node profile/render.mjs            all cards, needs profile/data/github.json from fetch.mjs
+//   node profile/render.mjs header     only the named cards
 //
 // GitHub shows README images through a proxy that strips scripts, so each card is a
 // plain SVG that animates itself with CSS keyframes and carries its own subset font.
@@ -24,8 +27,13 @@ const sample = JSON.parse(await readFile(join(here, 'sample.json'), 'utf8'));
 const dataPath = join(here, 'data', 'github.json');
 const live = existsSync(dataPath) ? JSON.parse(await readFile(dataPath, 'utf8')) : null;
 const isSample = !live;
-// `node profile/render.mjs header` redraws just the named cards and leaves the rest alone
 const only = process.argv.slice(2);
+// Made-up numbers must never reach the public README, so without real data there is nothing to draw.
+const NEEDS_DATA = ['stats', 'languages', 'streak', 'projects', 'more', 'footer'];
+if (isSample && (!only.length || only.some((n) => NEEDS_DATA.includes(n) || /^(project|paper)-/.test(n)))) {
+  console.error('render: profile/data/github.json is missing. Run fetch.mjs with GITHUB_TOKEN first. README.md was not touched.');
+  process.exit(1);
+}
 
 const W = 1280; // full width
 const HW = 630; // half width
@@ -118,9 +126,11 @@ const lineIcons = {
   linkedin: '<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 10v7M7.5 7v.01M11.5 17v-7M11.5 13.2c0-2 1.3-3.2 2.8-3.2s2.7 1 2.7 3.2V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   email: '<rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  globe: '<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2.6 8.6h18.8M2.6 15.4h18.8"/></g>',
+  paper: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
   box: '<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 };
-const linkIconSlug = { instagram: 'instagram', github: 'github', email: 'gmail', x: 'x', youtube: 'youtube', facebook: 'facebook', medium: 'medium', behance: 'behance' };
+const linkIconSlug = { scholar: 'googlescholar', orcid: 'orcid', instagram: 'instagram', github: 'github', email: 'gmail', x: 'x', youtube: 'youtube', facebook: 'facebook', medium: 'medium', behance: 'behance' };
 
 // draws an icon of `size` px with its top-left at x,y, coloured by the given class
 function icon(slugName, x, y, size, cls, fallback = 'box') {
@@ -233,6 +243,7 @@ const data = {
   calendar: live?.calendar ?? sampleCalendar(),
   languages: (live?.languages ?? sample.languages).filter((l) => l.size > 0),
   repos: live?.repos ?? sample.repos,
+  papers: [...(live?.papers ?? []), ...(config.papers?.extra ?? [])],
 };
 
 // ---------------------------------------------------------------- theme + svg frame
@@ -468,7 +479,7 @@ async function about(t) {
 
 // ---------------------------------------------------------------- 3. stack
 async function stack(t) {
-  const items = (config.stack ?? []).slice(0, 16);
+  const items = (config.stack ?? []).slice(0, 24);
   const perRow = 8, gap = 14;
   const tw = (W - PAD * 2 - gap * (perRow - 1)) / perRow;
   const th = 122;
@@ -674,12 +685,11 @@ function projectList() {
   return list;
 }
 
-async function projectsHead(t, list) {
+async function projectsHead(t, list, name, note) {
   const h = 132;
   const T = 12;
   const css = popCss('pp', T);
-  const pins = list.filter((r) => r.pinned).length;
-  let body = title(PAD, 70, 'Projects', `${list.length} public repos${pins ? ` · ${pins} pinned first` : ''} · new repos join by themselves`);
+  let body = title(PAD, 70, name, note);
   // a strip of squares, one per repo, pinned ones brightest
   const n = list.length;
   list.forEach((r, i) => {
@@ -688,7 +698,7 @@ async function projectsHead(t, list) {
     body += `<rect class="pp ${r.pinned ? 'l4' : 'l2'}" x="${x}" y="90" width="16" height="16" rx="3" ${dl(i * 0.06)}/>`;
   });
   if (!n) body += `<text x="${PAD}" y="104" font-size="14" class="t2">no public repos yet</text>`;
-  return svgDoc({ w: W, h, t, css, body, sampleData: isSample, label: `Projects: ${list.length} public repos` });
+  return svgDoc({ w: W, h, t, css, body, sampleData: isSample, label: `${name}: ${note}` });
 }
 
 async function projectCard(t, r) {
@@ -729,13 +739,35 @@ async function projectCard(t, r) {
   return svgDoc({ w: HW, h, t, css, body, label: `${r.name}${r.description ? ': ' + r.description : ''}` });
 }
 
+// ---------------------------------------------------------------- papers
+const paperName = (p) => p.title.split(/:\s/)[0];
+async function paperCard(t, p, i) {
+  const T = 13;
+  const css = popCss('pp', T) + popCss('fd', T, { from: 'opacity:0;transform:translateY(6px)', to: 'opacity:1;transform:none' });
+  const ieee = /\bIEEE\b/.test(`${p.venue ?? ''} ${p.title}`);
+  const tx = PAD + 128, right = W - PAD;
+  const name = paperName(p), rest = p.title.slice(name.length).replace(/^:\s*/, '');
+  const sub = rest ? wrap(rest, 18, right - tx, 2) : [];
+  const h = 150 + sub.length * 25;
+  let body = `<rect class="l0" x="${PAD}" y="34" width="96" height="96" rx="14"/><g class="pp" ${dl(i * 0.2)}>${icon(ieee ? 'ieee' : null, PAD + 22, 56, 52, 'ic', 'paper')}</g>`;
+  body += `<g class="fd" ${dl(0.1 + i * 0.2)}><text x="${tx}" y="60" font-size="26" class="b">${esc(clip(name, 26, right - tx - 130))}</text></g>`;
+  sub.forEach((line, k) => { body += `<g class="fd" ${dl(0.25 + i * 0.2 + k * 0.1)}><text x="${tx}" y="${92 + k * 25}" font-size="18" class="tx">${esc(line)}</text></g>`; });
+  const y = 98 + sub.length * 25;
+  body += `<g class="fd" ${dl(0.45 + i * 0.2)}><text x="${tx}" y="${y}" font-size="15" class="t2">${esc(clip(p.venue || 'Paper', 15, right - tx))}</text>`;
+  if (p.doi) body += `<text x="${tx}" y="${y + 24}" font-size="15" class="ac b">doi.org/${esc(p.doi)}</text>`;
+  body += '</g>';
+  const tag = 'published', tw = textWidth(tag, 14) + 40;
+  body += `<g class="fd" ${dl(0.6 + i * 0.2)}><rect x="${right - tw}" y="38" width="${tw}" height="28" rx="7" class="l1"/><rect x="${right - tw + 11}" y="47" width="10" height="10" rx="2" class="l4"/><text x="${right - tw + 28}" y="57" font-size="14" class="tx b">${tag}</text></g>`;
+  return svgDoc({ w: W, h, t, css, body, label: `Paper: ${p.title}. ${p.venue ?? ''}` });
+}
+
 // ---------------------------------------------------------------- 8. links
 async function linkCard(t, l, i) {
   const w = 300, h = 92;
   const T = 11;
   let css = popCss('pp', T) + popCss('fd', T, { from: 'opacity:0;transform:translateX(-8px)', to: 'opacity:1;transform:none' });
   const slugName = linkIconSlug[l.type] ?? null;
-  let body = `<g class="pp" ${dl(i * 0.15)}>${icon(slugName, 26, 28, 36, 'ic', l.type === 'linkedin' ? 'linkedin' : l.type === 'email' ? 'email' : 'link')}</g>`;
+  let body = `<g class="pp" ${dl(i * 0.15)}>${icon(slugName, 26, 28, 36, 'ic', l.type === 'linkedin' ? 'linkedin' : l.type === 'email' ? 'email' : l.type === 'portfolio' ? 'globe' : 'link')}</g>`;
   body += `<g class="fd" ${dl(i * 0.15 + 0.2)}><text x="80" y="55" font-size="20" class="b">${esc(l.label)}</text></g>`;
   for (let k = 0; k < 8; k++) body += `<rect class="pp l${1 + (k % 4)}" x="${w - 26 - (8 - k) * 9}" y="${h - 22}" width="7" height="7" rx="1.5" ${dl(i * 0.15 + 0.3 + k * 0.05)}/>`;
   return svgDoc({ w, h, t, css, body, label: `${l.label}` });
@@ -789,15 +821,20 @@ await both('stack', stack);
 await both('stats', stats);
 await both('languages', languages);
 await both('streak', streak);
-await both('projects', (t) => projectsHead(t, list));
+const picked = list.filter((r) => r.pinned), others = list.filter((r) => !r.pinned);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+if (picked.length) await both('projects', (t) => projectsHead(t, picked, 'Projects', 'the ones to open first'));
+if (others.length) await both('more', (t) => projectsHead(t, others, picked.length ? 'More repos' : 'Projects', `${plural(others.length, 'public repo')}, newest push first`));
+for (const [i, p] of data.papers.entries()) await both(`paper-${i + 1}`, (t) => paperCard(t, p, i));
 for (const r of list) await both(`project-${slug(r.name)}`, (t) => projectCard(t, r));
-const links = (config.links ?? []).slice(0, 4);
+const links = (config.links ?? []).slice(0, 6);
 for (const [i, l] of links.entries()) await both(`link-${slug(l.type || l.label)}`, (t) => linkCard(t, l, i));
 await both('footer', footer);
 
 // ---------------------------------------------------------------- partial run: bump ?v= and stop
 if (only.length) {
   const path = join(root, 'README.md');
+  if (isSample && !Object.keys(written).length) process.exit(0);
   let text = await readFile(path, 'utf8');
   for (const [name, { v }] of Object.entries(written)) text = text.replace(new RegExp(`(cards/${name}-(?:dark|light)\\.svg\\?v=)[0-9a-f]+`, 'g'), `$1${v}`);
   await writeFile(path, text);
@@ -820,16 +857,16 @@ lines.push('<!-- This block is drawn by profile/render.mjs. Edit profile/config.
 lines.push('<div align="center">');
 lines.push('');
 lines.push(pic('header', `${config.name}: ${config.role.replaceAll('\n', ', ')}`, '100%'));
+const rowsOf = (arr, n, fn) => { for (let i = 0; i < arr.length; i += n) lines.push(arr.slice(i, i + n).map(fn).join(' ')); };
+const repoPic = (r) => pic(`project-${slug(r.name)}`, `${r.name}${r.description ? ': ' + r.description : ''}`, '49%', r.url);
+rowsOf(links, 3, (l) => pic(`link-${slug(l.type || l.label)}`, l.label, '32%', l.url));
 lines.push(pic('about', 'About me, as a git log', '100%'));
+data.papers.forEach((p, i) => lines.push(pic(`paper-${i + 1}`, `Paper: ${p.title}. ${p.venue ?? ''}`, '100%', p.url)));
+if (picked.length) { lines.push(pic('projects', 'Projects', '100%')); rowsOf(picked, 2, repoPic); }
 lines.push(pic('stack', 'My stack', '100%'));
 lines.push(pic('stats', 'GitHub stats', '49%') + ' ' + pic('languages', 'Languages', '49%'));
 lines.push(pic('streak', 'Contribution streak', '100%'));
-lines.push(pic('projects', 'Projects', '100%'));
-for (let i = 0; i < list.length; i += 2) {
-  const pair = list.slice(i, i + 2).map((r) => pic(`project-${slug(r.name)}`, `${r.name}${r.description ? ': ' + r.description : ''}`, '49%', r.url));
-  lines.push(pair.join(' '));
-}
-lines.push(links.map((l) => pic(`link-${slug(l.type || l.label)}`, l.label, '23%', l.url)).join(' '));
+if (others.length) { lines.push(pic('more', 'More repos', '100%')); rowsOf(others, 2, repoPic); }
 lines.push(pic('footer', 'git push origin main: Everything up-to-date', '100%'));
 lines.push('');
 lines.push('</div>');
@@ -838,6 +875,7 @@ const block = lines.join('\n');
 
 const readmePath = join(root, 'README.md');
 let readme = existsSync(readmePath) ? await readFile(readmePath, 'utf8') : '';
+const eol = readme.includes('\r\n') ? '\r\n' : '\n';
 const START = '<!--SQUARES:START-->', END = '<!--SQUARES:END-->';
 if (readme.includes(START) && readme.includes(END)) {
   readme = readme.slice(0, readme.indexOf(START)) + block + readme.slice(readme.indexOf(END) + END.length);
@@ -849,12 +887,40 @@ if (readme.includes(START) && readme.includes(END)) {
   const at = m ? m[0].length : 0;
   readme = readme.slice(0, at) + '\n' + block + '\n\n' + readme.slice(at);
 }
-await writeFile(readmePath, readme);
+
+// ---------------------------------------------------------------- Quest Log table
+const DAY = 86400000;
+const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+const brief = (s) => (s.length <= 110 ? s : s.slice(0, 110).replace(/[\s,;:]+\S*$/, '') + '…');
+const STATUS = { active: '⚡ IN PROGRESS', done: '✅ CLEARED', published: '✅ PUBLISHED' };
+const quests = [
+  ...data.papers.map((p) => {
+    const name = paperName(p), rest = p.title.slice(name.length).replace(/^:\s*/, '');
+    return ['📜', `**[${cell(name)}](${p.url})**`, cell(rest || p.title), `\`${/\bIEEE\b/.test(p.venue ?? '') ? 'IEEE paper' : 'paper'}\``, STATUS.published];
+  }),
+  ...(config.quests?.extra ?? []).map((q) => [q.icon ?? '⚙️', q.url ? `**[${cell(q.name)}](${q.url})**` : `**${cell(q.name)}**`, cell(q.objective), cell(q.reward), STATUS[q.status] ?? STATUS.active]),
+  ...picked.map((r) => {
+    const fresh = !r.archived && Date.parse(live?.fetchedAt ?? 0) - Date.parse(r.pushedAt ?? 0) < 45 * DAY;
+    const langs = (r.languages?.length ? r.languages : [r.language]).filter(Boolean).slice(0, 3);
+    return ['🛠️', `**[\`${cell(r.name)}\`](${r.url})**`, brief(cell(r.description)), langs.map((l) => `\`${l}\``).join(' '), fresh ? STATUS.active : STATUS.done];
+  }),
+];
+const QS = '<!--QUESTS:START-->', QE = '<!--QUESTS:END-->';
+if (readme.includes(QS) && readme.includes(QE)) {
+  const table = ['| | QUEST | OBJECTIVE | REWARD | STATUS |', '|:--|:--|:--|:--|:--|', ...quests.map((q) => `| ${q.join(' | ')} |`)];
+  readme = readme.slice(0, readme.indexOf(QS)) + [QS, '<!-- Drawn by profile/render.mjs from your papers, pinned repos and "quests" in profile/config.json. -->', '', ...table, '', QE].join('\n') + readme.slice(readme.indexOf(QE) + QE.length);
+}
+await writeFile(readmePath, eol === '\r\n' ? readme.replace(/\r?\n/g, '\r\n') : readme);
 
 // ---------------------------------------------------------------- local preview page
-const order = [['100%', 'header'], ['100%', 'about'], ['100%', 'stack'], ['49%', 'stats', 'languages'], ['100%', 'streak'], ['100%', 'projects']];
-for (let i = 0; i < list.length; i += 2) order.push(['49%', ...list.slice(i, i + 2).map((r) => `project-${slug(r.name)}`)]);
-order.push(['23%', ...links.map((l) => `link-${slug(l.type || l.label)}`)]);
+const order = [['100%', 'header']];
+const orderOf = (arr, n, w, fn) => { for (let i = 0; i < arr.length; i += n) order.push([w, ...arr.slice(i, i + n).map(fn)]); };
+orderOf(links, 3, '32%', (l) => `link-${slug(l.type || l.label)}`);
+order.push(['100%', 'about']);
+data.papers.forEach((_, i) => order.push(['100%', `paper-${i + 1}`]));
+if (picked.length) { order.push(['100%', 'projects']); orderOf(picked, 2, '49%', (r) => `project-${slug(r.name)}`); }
+order.push(['100%', 'stack'], ['49%', 'stats', 'languages'], ['100%', 'streak']);
+if (others.length) { order.push(['100%', 'more']); orderOf(others, 2, '49%', (r) => `project-${slug(r.name)}`); }
 order.push(['100%', 'footer']);
 const col = (mode) =>
   order

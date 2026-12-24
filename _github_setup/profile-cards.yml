@@ -1,0 +1,67 @@
+name: Profile cards
+
+# Keeps the top of README.md and the Quest Log up to date by itself:
+# numbers, languages, contributions, repos, papers and quest status.
+on:
+  schedule:
+    # every day at 07:23 in Dhaka (01:23 UTC). GitHub may start it a little later.
+    - cron: "23 1 * * *"
+  # also right after you change the settings or the drawing code
+  push:
+    branches: [main]
+    paths:
+      - "profile/config.json"
+      - "profile/*.mjs"
+      - "profile/portrait.png"
+      - "package-lock.json"
+      - ".github/workflows/profile-cards.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Read GitHub and ORCID
+        id: data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # a manual run or a settings change always redraws, the daily run only when something moved
+          FORCE: ${{ github.event_name != 'schedule' }}
+        run: node profile/fetch.mjs
+
+      - name: Draw the cards and the Quest Log
+        if: steps.data.outputs.changed == 'true'
+        run: node profile/render.mjs
+
+      - name: Commit what changed
+        if: steps.data.outputs.changed == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/cards profile/state.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "chore(profile): refresh cards"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

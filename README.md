@@ -3,8 +3,9 @@
   Repo: github.com/CodeWithYeasin/CodeWithYeasin  (public, name must equal username)
 
   "EDIT" markers show where to put your real details.
-  Any block between START_SECTION and END_SECTION comments is rewritten by
-  .github/workflows/profile-stats.yml — do not hand-edit inside those.
+  Two blocks update themselves every day through .github/workflows/profile-cards.yml:
+  the cards at the top (SQUARES) and the Quest Log table (QUESTS). To change them,
+  edit profile/config.json, not the blocks.
 -->
 
 
@@ -13,20 +14,23 @@
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=6b4ccb32"><img src="profile/cards/header-light.svg?v=6b4ccb32" alt="YEASIN ARAFAT: Final-year CSE undergrad · AI, ML &amp; DL, Full stack software developer" width="100%"></picture>
+<a href="https://codewithyeasin.github.io/yeasin-portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-portfolio-dark.svg?v=b751a8c6"><img src="profile/cards/link-portfolio-light.svg?v=b751a8c6" alt="Portfolio" width="32%"></picture></a> <a href="https://scholar.google.com/citations?user=xoYAoCcAAAAJ"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-scholar-dark.svg?v=33fd4f1b"><img src="profile/cards/link-scholar-light.svg?v=33fd4f1b" alt="Google Scholar" width="32%"></picture></a> <a href="https://orcid.org/0009-0004-4686-4362"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-orcid-dark.svg?v=e55f52bc"><img src="profile/cards/link-orcid-light.svg?v=e55f52bc" alt="ORCID" width="32%"></picture></a>
+<a href="https://www.linkedin.com/in/md-yeasin-arafat-b23484343"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg?v=64588127"><img src="profile/cards/link-linkedin-light.svg?v=64588127" alt="LinkedIn" width="32%"></picture></a> <a href="mailto:codewithyeasin@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg?v=061d8d46"><img src="profile/cards/link-email-light.svg?v=061d8d46" alt="Email" width="32%"></picture></a> <a href="https://www.instagram.com/im.arafat_yeasin/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg?v=1b252888"><img src="profile/cards/link-instagram-light.svg?v=1b252888" alt="Instagram" width="32%"></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=10ce0513"><img src="profile/cards/about-light.svg?v=10ce0513" alt="About me, as a git log" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=a1219e01"><img src="profile/cards/stack-light.svg?v=a1219e01" alt="My stack" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=38f4300e"><img src="profile/cards/stats-light.svg?v=38f4300e" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=b66d1f59"><img src="profile/cards/languages-light.svg?v=b66d1f59" alt="Languages" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=9ea578ee"><img src="profile/cards/streak-light.svg?v=9ea578ee" alt="Contribution streak" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=bb269974"><img src="profile/cards/projects-light.svg?v=bb269974" alt="Projects" width="100%"></picture>
+<a href="https://doi.org/10.1109/is71416.2026.11727246"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/paper-1-dark.svg?v=0dc47571"><img src="profile/cards/paper-1-light.svg?v=0dc47571" alt="Paper: BhashaLLM: A QLoRA-Based Framework for Bangla Text Generation and Handwritten Character Recognition. 2026 IEEE 13th International Conference on Intelligent Systems (IS)" width="100%"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=28768add"><img src="profile/cards/projects-light.svg?v=28768add" alt="Projects" width="100%"></picture>
 <a href="https://github.com/CodeWithYeasin/Reviva"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-reviva-dark.svg?v=723c898c"><img src="profile/cards/project-reviva-light.svg?v=723c898c" alt="Reviva: Bring old &amp; blurry photos and videos back to life — AI photo &amp; video enhancer" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/Everything-VideoEditing-Skill-EVS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-everything-videoediting-skill-evs-dark.svg?v=4109d310"><img src="profile/cards/project-everything-videoediting-skill-evs-light.svg?v=4109d310" alt="Everything-VideoEditing-Skill-EVS: Turn your Claude , Codex ,Gemini Cli into Video Editor Tool" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/xv6-evolve-alloc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-xv6-evolve-alloc-dark.svg?v=6a25a1e7"><img src="profile/cards/project-xv6-evolve-alloc-light.svg?v=6a25a1e7" alt="xv6-evolve-alloc: LLM-guided evolutionary search for free-list placement and coalescing policies in the xv6 user heap allocator, evaluated on held-out workloads with ablation analysis." width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/bhashallm_handwriting_recognition_system"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-bhashallm-handwriting-recognition-system-dark.svg?v=2270e8a7"><img src="profile/cards/project-bhashallm-handwriting-recognition-system-light.svg?v=2270e8a7" alt="bhashallm_handwriting_recognition_system: BhashaLLM: Bangla handwriting recognition (IEEE IS'26)." width="49%"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=305de7fa"><img src="profile/cards/stack-light.svg?v=305de7fa" alt="My stack" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=38f4300e"><img src="profile/cards/stats-light.svg?v=38f4300e" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=b66d1f59"><img src="profile/cards/languages-light.svg?v=b66d1f59" alt="Languages" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=9ea578ee"><img src="profile/cards/streak-light.svg?v=9ea578ee" alt="Contribution streak" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/more-dark.svg?v=8558cd40"><img src="profile/cards/more-light.svg?v=8558cd40" alt="More repos" width="100%"></picture>
 <a href="https://github.com/CodeWithYeasin/taskflow-sqa-testing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-taskflow-sqa-testing-dark.svg?v=91785f3b"><img src="profile/cards/project-taskflow-sqa-testing-light.svg?v=91785f3b" alt="taskflow-sqa-testing" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/agent-reach-router-skill"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-agent-reach-router-skill-dark.svg?v=a11634b3"><img src="profile/cards/project-agent-reach-router-skill-light.svg?v=a11634b3" alt="agent-reach-router-skill: Skill version of Agent Reach which can watch your reel link real data from instagram and Facebook" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/Image-forgry-detection-and-localization"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-image-forgry-detection-and-localization-dark.svg?v=43577057"><img src="profile/cards/project-image-forgry-detection-and-localization-light.svg?v=43577057" alt="Image-forgry-detection-and-localization: Detecting and localizing Stable Diffusion inpainting forgeries." width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/FabricDefectDetection"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-fabricdefectdetection-dark.svg?v=2d3d49e1"><img src="profile/cards/project-fabricdefectdetection-light.svg?v=2d3d49e1" alt="FabricDefectDetection: Fabric defect detection model, deployed on Hugging Face Spaces." width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/SweatFit-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-sweatfit-ai-dark.svg?v=46330431"><img src="profile/cards/project-sweatfit-ai-light.svg?v=46330431" alt="SweatFit-AI" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/loopify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-loopify-dark.svg?v=3cb5484a"><img src="profile/cards/project-loopify-light.svg?v=3cb5484a" alt="loopify: SKILL that turns plain task and prompt to Loop Engineering" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/PLANT-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-plant-x-dark.svg?v=345922d3"><img src="profile/cards/project-plant-x-light.svg?v=345922d3" alt="PLANT-X: PLANT-X smart plant health monitor" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/DocuMind-AI-Verified-Multimodal-Document-Reasoning-System"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-documind-ai-verified-multimodal-document-reasoning-system-dark.svg?v=bbcb95f9"><img src="profile/cards/project-documind-ai-verified-multimodal-document-reasoning-system-light.svg?v=bbcb95f9" alt="DocuMind-AI-Verified-Multimodal-Document-Reasoning-System: DocuMind AI: Verified Multimodal Document Reasoning System" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/web-store"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-web-store-dark.svg?v=82b94698"><img src="profile/cards/project-web-store-light.svg?v=82b94698" alt="web-store" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/AI_Social_Contract_Advisor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-social-contract-advisor-dark.svg?v=b6d1a069"><img src="profile/cards/project-ai-social-contract-advisor-light.svg?v=b6d1a069" alt="AI_Social_Contract_Advisor" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/contract-risk-mini"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-contract-risk-mini-dark.svg?v=a042b9c6"><img src="profile/cards/project-contract-risk-mini-light.svg?v=a042b9c6" alt="contract-risk-mini" width="49%"></picture></a>
-<a href="https://www.instagram.com/im.arafat_yeasin/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg?v=e474a3a6"><img src="profile/cards/link-instagram-light.svg?v=e474a3a6" alt="Instagram" width="23%"></picture></a> <a href="https://github.com/CodeWithYeasin"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg?v=14fc8dcd"><img src="profile/cards/link-github-light.svg?v=14fc8dcd" alt="GitHub" width="23%"></picture></a> <a href="https://www.linkedin.com/in/md-yeasin-arafat-b23484343"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg?v=4da58a91"><img src="profile/cards/link-linkedin-light.svg?v=4da58a91" alt="LinkedIn" width="23%"></picture></a> <a href="mailto:codewithyeasin@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg?v=cc9ab192"><img src="profile/cards/link-email-light.svg?v=cc9ab192" alt="Email" width="23%"></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=d99896aa"><img src="profile/cards/footer-light.svg?v=d99896aa" alt="git push origin main: Everything up-to-date" width="100%"></picture>
 
 </div>
@@ -36,7 +40,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=venom&height=280&color=0:0D1117,35:4C1D95,70:7C3AED,100:FFB000&text=YEASIN.EXE&fontSize=64&fontColor=FFFFFF&fontAlign=50&fontAlignY=40&desc=%E2%97%86%20A%20CODING%20RPG%20IN%20PROGRESS%20%E2%97%86&descAlign=50&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=15&duration=3000&pause=900&color=FFB000&center=true&vCenter=true&width=900&height=64&lines=%E2%96%B6+PRESS+START;LOADING+SAVE+FILE...+%5B+OK+%5D;CLASS+%3A+ML+ARCHMAGE+%2F+SECURITY+ROGUE;OBJECTIVE+%3A+SHIP+SOMETHING+THAT+MATTERS" alt="press start" />
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=15&duration=3000&pause=900&color=FFB000&center=true&vCenter=true&width=900&height=64&lines=%E2%96%B6+PRESS+START;LOADING+SAVE+FILE...+%5B+OK+%5D;CLASS+%3A+ML+ARCHMAGE+%2F+FULL+STACK+ENGINEER;OBJECTIVE+%3A+SHIP+SOMETHING+THAT+MATTERS" alt="press start" />
 
 <br/>
 
@@ -153,110 +157,53 @@ flowchart TD
 
 ## 🎒 `ACT III` — INVENTORY
 
-Loot collected across the campaign. Rarity is honest, not flattering.
-
-<details open>
-<summary><b>&nbsp;🔮 ARCANE SLOT</b> &nbsp;<code>legendary</code></summary>
-
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=FFB000&labelColor=0D1117)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white&labelColor=0D1117)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white&labelColor=0D1117)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white&labelColor=0D1117)
-![scikit-learn](https://img.shields.io/badge/sklearn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white&labelColor=0D1117)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white&labelColor=0D1117)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white&labelColor=0D1117)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white&labelColor=0D1117)
-
-</div>
+The working tools are in the stack card near the top. These are the enchanted ones.
 
 ```text
-🔮 STAFF OF BACKPROPAGATION            +16 INT   "it converged at 3am and I cried"
-📜 SCROLL OF ATTENTION                 +12 INT   consumed on read, permanently
-🧪 FLASK OF OVERFITTING (cursed)       -09 WIS   99% train, 61% test. never again.
+🔮 ARCANE SLOT ─────────────────────────────────────────────── legendary
+   STAFF OF BACKPROPAGATION            +16 INT   "it converged at 3am and I cried"
+   SCROLL OF ATTENTION                 +12 INT   consumed on read, permanently
+   FLASK OF OVERFITTING (cursed)       -09 WIS   99% train, 61% test. never again.
+
+🗡️ SHADOW SLOT ──────────────────────────────────────────────────── epic
+   DAGGER OF ENUMERATION (Nmap)        +14 DEX   finds the door nobody locked
+   LANTERN OF CAPTURE (Wireshark)      +11 WIS   the traffic was lying the whole time
+   WARD OF LEAST PRIVILEGE             +18 CON   boring, unglamorous, saves the run
+
+🛠️ FORGE SLOT ───────────────────────────────────────────────────── rare
+   HAMMER OF SEGFAULT (C, C++)         +15 CON   taught me what memory actually is
+   ENGINE OF CONTINUOUS DELIVERY       +13 DEX   green pipeline, quiet mind
+   BAG OF HOLDING (Docker)             +∞  SAN   "works on my machine" → deprecated
 ```
-
-</details>
-
-<details>
-<summary><b>&nbsp;🗡️ SHADOW SLOT</b> &nbsp;<code>epic</code></summary>
-
-<div align="center">
-
-![Kali](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white&labelColor=0D1117)
-![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white&labelColor=0D1117)
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burpsuite&logoColor=white&labelColor=0D1117)
-![Nmap](https://img.shields.io/badge/Nmap-4682B4?style=for-the-badge&logo=gnometerminal&logoColor=white&labelColor=0D1117)
-![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white&labelColor=0D1117)
-
-</div>
-
-```text
-🗡️ DAGGER OF ENUMERATION              +14 DEX   finds the door nobody locked
-🕯️ LANTERN OF PACKET CAPTURE          +11 WIS   the traffic was lying the whole time
-🛡️ WARD OF LEAST PRIVILEGE            +18 CON   boring, unglamorous, saves the run
-```
-
-</details>
-
-<details>
-<summary><b>&nbsp;🛠️ FORGE SLOT</b> &nbsp;<code>rare</code></summary>
-
-<div align="center">
-
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white&labelColor=0D1117)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=0D1117)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white&labelColor=0D1117)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=0D1117)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0D1117)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB&labelColor=0D1117)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=0D1117)
-![Node.js](https://img.shields.io/badge/Node.js-6DA55F?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0D1117)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white&labelColor=0D1117)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=0D1117)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0D1117)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white&labelColor=0D1117)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white&labelColor=0D1117)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black&labelColor=0D1117)
-
-</div>
-
-```text
-🔨 HAMMER OF SEGFAULT (C, C++)         +15 CON   taught me what memory actually is
-⚙️ ENGINE OF CONTINUOUS DELIVERY       +13 DEX   green pipeline, quiet mind
-📦 BAG OF HOLDING (Docker)             +∞  SAN   "works on my machine" → deprecated
-```
-
-</details>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:22D3EE,100:0D1117&height=3&section=header" width="100%" />
 
 ## 📜 `ACT IV` — QUEST LOG
 
-<!-- ✏️ EDIT: replace these with your real repos. Link them. The links are the point. -->
-
 ### `⭐ MAIN QUESTS`
+
+<!--QUESTS:START-->
+<!-- Drawn by profile/render.mjs from your papers, pinned repos and "quests" in profile/config.json. -->
 
 | | QUEST | OBJECTIVE | REWARD | STATUS |
 |:--|:--|:--|:--|:--|
-| 🔮 | **[`project-one`](https://github.com/CodeWithYeasin)** | One line on the problem it kills | `Python` `PyTorch` | ✅ CLEARED |
-| 🗡️ | **[`project-two`](https://github.com/CodeWithYeasin)** | One line on the problem it kills | `Node` `Docker` | ✅ CLEARED |
-| ⚙️ | **[`project-three`](https://github.com/CodeWithYeasin)** | One line on the problem it kills | `Next.js` `Postgres` | ⚡ IN PROGRESS |
-| 🎓 | **`FINAL YEAR THESIS`** | Prove the thing, then defend the thing | `+2000 XP` | ⚡ IN PROGRESS |
+| 📜 | **[BhashaLLM](https://doi.org/10.1109/is71416.2026.11727246)** | A QLoRA-Based Framework for Bangla Text Generation and Handwritten Character Recognition | `IEEE paper` | ✅ PUBLISHED |
+| 🔬 | **RetiVerify** | Screen eye scans for diabetic retinopathy | `research` | ⚡ IN PROGRESS |
+| 🎓 | **FINAL YEAR THESIS** | Prove the thing, then defend the thing | `+2000 XP` | ⚡ IN PROGRESS |
+| 🛠️ | **[`Reviva`](https://github.com/CodeWithYeasin/Reviva)** | Bring old & blurry photos and videos back to life — AI photo & video enhancer | `TypeScript` `Python` | ✅ CLEARED |
+| 🛠️ | **[`Everything-VideoEditing-Skill-EVS`](https://github.com/CodeWithYeasin/Everything-VideoEditing-Skill-EVS)** | Turn your Claude , Codex ,Gemini Cli into Video Editor Tool | `Python` `TypeScript` | ✅ CLEARED |
+| 🛠️ | **[`xv6-evolve-alloc`](https://github.com/CodeWithYeasin/xv6-evolve-alloc)** | LLM-guided evolutionary search for free-list placement and coalescing policies in the xv6 user heap… | `C` `Python` `JavaScript` | ✅ CLEARED |
+| 🛠️ | **[`bhashallm_handwriting_recognition_system`](https://github.com/CodeWithYeasin/bhashallm_handwriting_recognition_system)** | BhashaLLM: Bangla handwriting recognition (IEEE IS'26). | `TypeScript` | ✅ CLEARED |
 
-<!--
-  Optional: GitHub's own pinned-repo cards render as images from a third-party
-  service that rate-limits hard. If you want repo cards here, prefer linking the
-  repos directly in the table above — a dead link never happens, a dead image does.
--->
+<!--QUESTS:END-->
 
 ### `🌙 SIDE QUESTS`
 
+- [x] Publish a first paper: [BhashaLLM, IEEE IS 2026](https://doi.org/10.1109/IS71416.2026.11727246) — *reward: `+1500 XP`, `TITLE: Author`*
 - [x] Train a model that beats my own baseline — *reward: `+300 XP`, mild smugness*
 - [x] Break something on purpose, in a lab I own — *reward: `+250 XP`, healthy paranoia*
 - [x] Ship a full-stack app that real people actually use — *reward: `+400 XP`, real bug reports*
-- [ ] Publish a first paper on adversarial robustness — *reward: `+1500 XP`, `TITLE: Author`*
+- [ ] Publish a paper on adversarial robustness — *reward: `+1500 XP`, a second line on ORCID*
 - [ ] Land an AI or security research internship — *reward: `+1200 XP`, new region unlocked*
 - [ ] Open-source a security tool that isn't just for me — *reward: `+800 XP`, `TITLE: Maintainer`*
 
@@ -358,19 +305,15 @@ and a bot renders the next scene until you hit one of six endings. Two lives.
 ## 📡 `ACT VIII` — PARTY INVITE
 
 Recruiting for research collabs, internships, and open source raids.
-If you're building at the intersection of **AI and security**, ping me.
+If you're building at the intersection of **AI and security**, [ping me](mailto:codewithyeasin@gmail.com).
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0D1117)](https://www.linkedin.com/in/md-yeasin-arafat-b23484343)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0D1117)](mailto:codewithyeasin@gmail.com)
 [![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white&labelColor=0D1117)](https://x.com/CodeWithYeasin)
 [![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white&labelColor=0D1117)](https://medium.com/@codewithyeasin)
-
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=0D1117)](https://www.youtube.com/channel/UCW6pRWGsCDE51qBhliPn4Ow)
 [![Behance](https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white&labelColor=0D1117)](https://www.behance.net/codewitarafat)
 [![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white&labelColor=0D1117)](https://www.facebook.com/ya.yeasin.50)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0D1117)](https://www.instagram.com/im.arafat_yeasin/)
 
 </div>
 

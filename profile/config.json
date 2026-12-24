@@ -3,6 +3,7 @@
   "name": "YEASIN ARAFAT",
   "role": "Final-year CSE undergrad · AI, ML & DL\nFull stack software developer",
   "location": "Bangladesh",
+  "orcid": "0009-0004-4686-4362",
 
   "avatar": {
     "source": "github",
@@ -18,22 +19,43 @@
 
   "stack": [
     { "name": "Python", "icon": "python" },
-    { "name": "C++", "icon": "cplusplus" },
-    { "name": "C", "icon": "c" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Java", "icon": "openjdk" },
     { "name": "PyTorch", "icon": "pytorch" },
     { "name": "TensorFlow", "icon": "tensorflow" },
+    { "name": "Keras", "icon": "keras" },
     { "name": "scikit-learn", "icon": "scikitlearn" },
     { "name": "OpenCV", "icon": "opencv" },
+    { "name": "NumPy", "icon": "numpy" },
+    { "name": "pandas", "icon": "pandas" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
     { "name": "React", "icon": "react" },
     { "name": "Next.js", "icon": "nextdotjs" },
     { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Django", "icon": "django" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "C", "icon": "c" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "Redis", "icon": "redis" },
     { "name": "Docker", "icon": "docker" },
     { "name": "Linux", "icon": "linux" },
-    { "name": "PostgreSQL", "icon": "postgresql" }
+    { "name": "Hugging Face", "icon": "huggingface" }
   ],
+
+  "papers": {
+    "_help": "Papers come from your public ORCID record by themselves. Use 'extra' only for one that is not on ORCID: { \"title\": \"\", \"venue\": \"\", \"year\": \"\", \"url\": \"\" }.",
+    "extra": []
+  },
+
+  "quests": {
+    "_help": "The Quest Log table in README.md. Papers and pinned repos add themselves. A repo pushed in the last 45 days is IN PROGRESS, after that it is CLEARED. Put work without a public repo here: status is 'active' or 'done'.",
+    "extra": [
+      { "icon": "🔬", "name": "RetiVerify", "objective": "Screen eye scans for diabetic retinopathy", "reward": "`research`", "status": "active" },
+      { "icon": "🎓", "name": "FINAL YEAR THESIS", "objective": "Prove the thing, then defend the thing", "reward": "`+2000 XP`", "status": "active" }
+    ]
+  },
 
   "projects": {
     "_help": "Every public repo you own shows up by itself, newest push first. Repos listed in 'pinned' go first and get a pin mark. Put repo names in 'exclude' to hide them. 'descriptions' and 'tags' fill in for repos that have none on GitHub.",
@@ -56,10 +78,12 @@
   },
 
   "links": [
-    { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/im.arafat_yeasin/" },
-    { "type": "github", "label": "GitHub", "url": "https://github.com/CodeWithYeasin" },
+    { "type": "portfolio", "label": "Portfolio", "url": "https://codewithyeasin.github.io/yeasin-portfolio/" },
+    { "type": "scholar", "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=xoYAoCcAAAAJ" },
+    { "type": "orcid", "label": "ORCID", "url": "https://orcid.org/0009-0004-4686-4362" },
     { "type": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/md-yeasin-arafat-b23484343" },
-    { "type": "email", "label": "Email", "url": "mailto:codewithyeasin@gmail.com" }
+    { "type": "email", "label": "Email", "url": "mailto:codewithyeasin@gmail.com" },
+    { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/im.arafat_yeasin/" }
   ],
 
   "colors": {

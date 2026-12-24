@@ -12,14 +12,16 @@ game/fonts/*.woff2                  ← Anek Bangla, for English and Bangla text
 game/preview.webp                   ← the animated preview shown in the README
 game/cover.jpg                      ← picture shown when the game link is shared
 game/test.mjs                       ← Playwright playthrough test (optional)
-README-game.md                      ← the profile itself
-scripts/update_stats.py             ← XP engine (real GitHub stats → RPG numbers)
-scripts/render_cards.py             ← draws the SVG stat cards (no third-party service)
-assets/*.svg                        ← the cards themselves, regenerated every run
+README.md                           ← the profile itself
+profile/config.json                 ← your name, role, about, stack, links, pinned repos, quests. edit this one
+profile/fetch.mjs                   ← reads GitHub and ORCID
+profile/render.mjs                  ← draws the cards and the Quest Log table
+profile/cards/*.svg                 ← the cards themselves, redrawn by the workflow
+profile/state.json                  ← what the last run saw, so quiet days make no commit
 scripts/adventure.py                ← the playable game engine
 scripts/adventure_scenes.json       ← the story (edit this to change the game)
 scripts/selftest.py                 ← offline checks, run before you push
-.github/workflows/profile-stats.yml ← runs the XP engine every 6 hours
+.github/workflows/profile-cards.yml ← refreshes the profile every day
 .github/workflows/adventure.yml     ← runs the game when someone opens an issue
 .github/workflows/snake.yml         ← contribution snake (you already had this)
 .github/ISSUE_TEMPLATE/play.yml     ← the "New Game" form
@@ -28,34 +30,20 @@ scripts/selftest.py                 ← offline checks, run before you push
 
 ---
 
-## 0 · Move the workflow files into place
+## 0 · Move the workflow file into place
 
-The four `.github` files landed in a staging folder — Windows blocks remote writes
-into `.github/` for safety. Move them yourself first:
+Remote tools cannot write into `.github/`, so a new workflow arrives in `_github_setup/`.
+Move it yourself once:
 
 ```powershell
-# PowerShell, from D:\CSE465_REPO\CodeWithYeasin
-New-Item -ItemType Directory -Force .github\workflows, .github\ISSUE_TEMPLATE
-Move-Item _github_setup\workflows\*.yml      .github\workflows\      -Force
-Move-Item _github_setup\ISSUE_TEMPLATE\*.yml .github\ISSUE_TEMPLATE\ -Force
-Remove-Item _github_setup -Recurse
+# PowerShell, from D:\Github-repos\CodeWithYeasin\CodeWithYeasin
+Move-Item _github_setup\profile-cards.yml .github\workflows\ -Force
+Remove-Item .github\workflows\profile-stats.yml, _github_setup -Recurse
 ```
-
-Your existing `.github/workflows/snake.yml` stays where it is.
 
 ## 1 · Go live
 
-```bash
-# from the repo root
-mv README.md README-classic.md      # keep the old one as a backup
-mv README-game.md README.md
-git add -A
-git commit -m "feat: RPG profile + playable adventure"
-git push
-```
-
-The XP engine looks for markers in **both** `README.md` and `README-game.md`, so it
-keeps working whichever name you land on.
+Commit and push to `main`. The older, simpler profile is kept in `README-classic.md`.
 
 ## 1.5 · Put the game online (this is the important one)
 
@@ -97,33 +85,40 @@ node game/test.mjs      # walks the whole game, screenshots each stage
 Repo → **Settings → Actions → General**:
 
 - **Workflow permissions** → *Read and write permissions* ✅
-  (the XP engine commits back to the repo; the game engine posts comments)
+  (the profile workflow commits back to the repo; the game engine posts comments)
 - **Allow GitHub Actions to create and approve pull requests** — not needed, leave off
 
 Then run each one once by hand: **Actions** tab → pick the workflow → *Run workflow*.
 
 | Workflow | First run does | After that |
 |:--|:--|:--|
-| ⚡ XP Engine | Saves scoreboard, language and heatmap cards to `assets/`. The README does not show them any more: the red cards at the top do that job | Every 6 hours, and on every push |
+| Profile cards | Redraws the cards at the top and the Quest Log from your real GitHub and ORCID data | Every day at 07:23 Dhaka time, and right after you change `profile/config.json` |
 | 🐍 Snake | Creates the `output` branch with `snake.svg` | Daily |
 | 🎮 Adventure | Nothing until someone opens a game issue | On every game issue + comment |
 
-## 3 · Unhide the two commented blocks
+## 3 · Unhide the commented block
 
 After the snake workflow has run once, open `README.md` and delete the comment
 markers around the snake `<div>` (search for `🐍 THE GRIND`). Same for the
 **WakaTime** block if you sign up at [wakatime.com](https://wakatime.com) and make
 your profile public.
 
-## 4 · Optional: count private contributions
+## 4 · What updates itself, and what does not
 
-The XP engine works fine on the default `GITHUB_TOKEN`, but that token can't see
-private commits. To include them:
+| Part | Where it comes from | You do |
+|:--|:--|:--|
+| Commits, PRs, issues, stars, repos | GitHub | Nothing |
+| Languages, contributions, streaks | GitHub | Nothing |
+| Repo cards, new repos included | GitHub | Write the description on the repo page |
+| Papers | Your public [ORCID](https://orcid.org/0009-0004-4686-4362) record | Add the paper to ORCID |
+| Quest Log | Papers, pinned repos, `quests` in `profile/config.json` | Nothing for repos and papers |
+| Name, role, about, stack, links | `profile/config.json` | Edit that file and push |
+| ACT I, II, III, V, VI and the game | `README.md`, `game/content.js` | Edit by hand |
 
-1. Create a fine-grained PAT with **read:user** access
-2. Repo → Settings → Secrets and variables → Actions → new secret named **`XP_TOKEN`**
+A repo pushed in the last 45 days shows as IN PROGRESS in the Quest Log, after that as
+CLEARED. If GitHub or ORCID is down on some day, the last good version stays up.
 
-The workflow already prefers `XP_TOKEN` when it exists.
+The workflow commits to `main`, so **Pull before you edit** and you will not get conflicts.
 
 ---
 
@@ -170,7 +165,7 @@ python3 scripts/selftest.py
 ```
 
 It checks every `next` resolves, every node is reachable, every route terminates,
-the choice parser handles messy input, and the README markers still match.
+and the choice parser handles messy input.
 
 ---
 
@@ -182,25 +177,20 @@ the choice parser handles messy input, and the README markers still match.
 | `ACT I` | Your real origin story — the specific one, not the generic one |
 | `ACT I` base stats | Tune them honestly; honest is more impressive than maxed |
 | `ACT II` skill tree | Move nodes between `:::done` / `:::active` / `:::locked` |
-| `ACT IV` quest log | **Replace the three placeholder projects with real repos + links** |
+| `profile/config.json` | Role, about lines, stack, links, pinned repos and extra quests |
 | `ACT V` boss fights | Swap in bugs that actually cost you a weekend |
 | `ACT VI` achievements | Keep the funny ones, add yours |
-
-The placeholder projects in `ACT IV` are the one thing a recruiter will notice is
-fake. Fill those in first.
 
 ## 🔧 Troubleshooting
 
 **Game doesn't respond** — the workflow only fires on issues labelled `adventure`
 or titled with 🎮. Check the Actions tab for a skipped run.
 
-**Cards say "awaiting first XP Engine run"** — that's the seed state. Run the
-workflow once (Actions → ⚡ XP Engine → Run workflow) and they fill in with your
-real numbers.
+**Cards did not change** — open the **Actions** tab, pick *Profile cards* and press
+*Run workflow*. If the run is red, the log says whether GitHub or `npm ci` failed.
 
-**Cards look stale after a run** — GitHub caches README images through its image
-proxy. The engine appends `?v=<timestamp>` to each `src` to defeat that, so a
-refresh should show the new numbers. Give it a minute.
+**Cards look old after a green run** — GitHub caches README images. Every redraw gets a new
+`?v=` in the link, so a refresh after a minute shows the new one.
 
 **Mermaid diagram shows as raw text** — GitHub only renders mermaid in `.md` files
 on github.com, not in some third-party viewers. Check on github.com itself.
