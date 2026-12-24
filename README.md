@@ -15,9 +15,9 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=6b4ccb32"><img src="profile/cards/header-light.svg?v=6b4ccb32" alt="YEASIN ARAFAT: Final-year CSE undergrad · AI, ML &amp; DL, Full stack software developer" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=10ce0513"><img src="profile/cards/about-light.svg?v=10ce0513" alt="About me, as a git log" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=a1219e01"><img src="profile/cards/stack-light.svg?v=a1219e01" alt="My stack" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=b724a7eb"><img src="profile/cards/stats-light.svg?v=b724a7eb" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=6469f0a5"><img src="profile/cards/languages-light.svg?v=6469f0a5" alt="Languages" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=f4e19974"><img src="profile/cards/streak-light.svg?v=f4e19974" alt="Contribution streak" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=a2cdd761"><img src="profile/cards/projects-light.svg?v=a2cdd761" alt="Projects" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=38f4300e"><img src="profile/cards/stats-light.svg?v=38f4300e" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=b66d1f59"><img src="profile/cards/languages-light.svg?v=b66d1f59" alt="Languages" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=9ea578ee"><img src="profile/cards/streak-light.svg?v=9ea578ee" alt="Contribution streak" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=bb269974"><img src="profile/cards/projects-light.svg?v=bb269974" alt="Projects" width="100%"></picture>
 <a href="https://github.com/CodeWithYeasin/Reviva"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-reviva-dark.svg?v=723c898c"><img src="profile/cards/project-reviva-light.svg?v=723c898c" alt="Reviva: Bring old &amp; blurry photos and videos back to life — AI photo &amp; video enhancer" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/Everything-VideoEditing-Skill-EVS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-everything-videoediting-skill-evs-dark.svg?v=4109d310"><img src="profile/cards/project-everything-videoediting-skill-evs-light.svg?v=4109d310" alt="Everything-VideoEditing-Skill-EVS: Turn your Claude , Codex ,Gemini Cli into Video Editor Tool" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/xv6-evolve-alloc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-xv6-evolve-alloc-dark.svg?v=6a25a1e7"><img src="profile/cards/project-xv6-evolve-alloc-light.svg?v=6a25a1e7" alt="xv6-evolve-alloc: LLM-guided evolutionary search for free-list placement and coalescing policies in the xv6 user heap allocator, evaluated on held-out workloads with ablation analysis." width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/bhashallm_handwriting_recognition_system"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-bhashallm-handwriting-recognition-system-dark.svg?v=2270e8a7"><img src="profile/cards/project-bhashallm-handwriting-recognition-system-light.svg?v=2270e8a7" alt="bhashallm_handwriting_recognition_system: BhashaLLM: Bangla handwriting recognition (IEEE IS'26)." width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/taskflow-sqa-testing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-taskflow-sqa-testing-dark.svg?v=91785f3b"><img src="profile/cards/project-taskflow-sqa-testing-light.svg?v=91785f3b" alt="taskflow-sqa-testing" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/agent-reach-router-skill"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-agent-reach-router-skill-dark.svg?v=a11634b3"><img src="profile/cards/project-agent-reach-router-skill-light.svg?v=a11634b3" alt="agent-reach-router-skill: Skill version of Agent Reach which can watch your reel link real data from instagram and Facebook" width="49%"></picture></a>
@@ -27,7 +27,7 @@
 <a href="https://github.com/CodeWithYeasin/web-store"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-web-store-dark.svg?v=82b94698"><img src="profile/cards/project-web-store-light.svg?v=82b94698" alt="web-store" width="49%"></picture></a> <a href="https://github.com/CodeWithYeasin/AI_Social_Contract_Advisor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-social-contract-advisor-dark.svg?v=b6d1a069"><img src="profile/cards/project-ai-social-contract-advisor-light.svg?v=b6d1a069" alt="AI_Social_Contract_Advisor" width="49%"></picture></a>
 <a href="https://github.com/CodeWithYeasin/contract-risk-mini"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-contract-risk-mini-dark.svg?v=a042b9c6"><img src="profile/cards/project-contract-risk-mini-light.svg?v=a042b9c6" alt="contract-risk-mini" width="49%"></picture></a>
 <a href="https://www.instagram.com/im.arafat_yeasin/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg?v=e474a3a6"><img src="profile/cards/link-instagram-light.svg?v=e474a3a6" alt="Instagram" width="23%"></picture></a> <a href="https://github.com/CodeWithYeasin"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg?v=14fc8dcd"><img src="profile/cards/link-github-light.svg?v=14fc8dcd" alt="GitHub" width="23%"></picture></a> <a href="https://www.linkedin.com/in/md-yeasin-arafat-b23484343"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg?v=4da58a91"><img src="profile/cards/link-linkedin-light.svg?v=4da58a91" alt="LinkedIn" width="23%"></picture></a> <a href="mailto:codewithyeasin@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg?v=cc9ab192"><img src="profile/cards/link-email-light.svg?v=cc9ab192" alt="Email" width="23%"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=73050d4c"><img src="profile/cards/footer-light.svg?v=73050d4c" alt="git push origin main: Everything up-to-date" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=d99896aa"><img src="profile/cards/footer-light.svg?v=d99896aa" alt="git push origin main: Everything up-to-date" width="100%"></picture>
 
 </div>
 <!--SQUARES:END-->
@@ -40,31 +40,11 @@
 
 <br/>
 
-<!-- ═══════════════ HUD ═══════════════ -->
-<!--START_SECTION:hud-->
-<img src="https://img.shields.io/badge/LV-12-FFB000?style=for-the-badge&labelColor=0D1117&logo=gamejolt&logoColor=white" alt="lv" />
-<img src="https://img.shields.io/badge/XP-1,613-A78BFA?style=for-the-badge&labelColor=0D1117" alt="xp" />
-<img src="https://img.shields.io/badge/STREAK-1d-F87171?style=for-the-badge&labelColor=0D1117&logo=fireship&logoColor=white" alt="streak" />
-<img src="https://img.shields.io/badge/QUESTS-17-4ADE80?style=for-the-badge&labelColor=0D1117&logo=github&logoColor=white" alt="quests" />
-<img src="https://img.shields.io/badge/STARS-2-22D3EE?style=for-the-badge&labelColor=0D1117&logo=apachespark&logoColor=white" alt="stars" />
-<!--END_SECTION:hud-->
-
 <img src="https://komarev.com/ghpvc/?username=CodeWithYeasin&label=PLAYERS%20MET&color=ffb000&style=for-the-badge" alt="visitors" />
-<img src="https://img.shields.io/github/followers/CodeWithYeasin?label=PARTY%20MEMBERS&style=for-the-badge&color=A78BFA&labelColor=0D1117&logo=github&logoColor=white" alt="followers" />
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,25:FFB000,50:A78BFA,75:22D3EE,100:0D1117&height=3&section=header" width="100%" />
 
 </div>
-
-<div align="center">
-
-<!--START_SECTION:save-->
-<img src="assets/hud.svg?v=202612241343" alt="save file — LV 12, 1,613 XP, 1 day streak" width="100%" />
-<!--END_SECTION:save-->
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:FFB000,100:0D1117&height=3&section=header" width="100%" />
 
 <div align="center">
 
@@ -331,23 +311,6 @@ Unlocked the hard way. Rarity is honest, not flattering.
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:A78BFA,100:0D1117&height=3&section=header" width="100%" />
 
-## 📊 `ACT VII` — SCOREBOARD
-
-Numbers don't prove the code was good. They do prove I kept showing up.
-These cards are drawn from my own data by the workflow in this repo — no
-third-party stats service to rate-limit me into a broken image.
-
-<div align="center">
-
-<!--START_SECTION:cards-->
-<img src="assets/stats.svg?v=202612241343" alt="scoreboard: 98 commits, 5 pull requests, 17 repos, 2 stars" width="48%" />
-<img src="assets/languages.svg?v=202612241343" alt="languages by share of code" width="48%" />
-
-<img src="assets/activity.svg?v=202612241343" alt="commit heatmap for the last 12 months — 113 contributions, 1 day current streak" width="100%" />
-<!--END_SECTION:cards-->
-
-</div>
-
 <!--
   🐍 THE GRIND — contribution snake. Needs .github/workflows/snake.yml to run
   once, then delete these two comment lines.
@@ -357,9 +320,7 @@ third-party stats service to rate-limit me into a broken image.
 </div>
 -->
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:4ADE80,100:0D1117&height=3&section=header" width="100%" />
-
-## 🕹️ `ACT VIII` — SIDE QUEST: THE 3AM INCIDENT
+## 🕹️ `ACT VII` — SIDE QUEST: THE 3AM INCIDENT
 
 The driving game up top is the main campaign. This is the side quest: a text
 adventure that runs **entirely inside GitHub Issues**. Open an issue, pick a letter,
@@ -394,7 +355,7 @@ and a bot renders the next scene until you hit one of six endings. Two lives.
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:22D3EE,100:0D1117&height=3&section=header" width="100%" />
 
-## 📡 `ACT IX` — PARTY INVITE
+## 📡 `ACT VIII` — PARTY INVITE
 
 Recruiting for research collabs, internships, and open source raids.
 If you're building at the intersection of **AI and security**, ping me.

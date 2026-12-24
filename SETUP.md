@@ -104,7 +104,7 @@ Then run each one once by hand: **Actions** tab → pick the workflow → *Run w
 
 | Workflow | First run does | After that |
 |:--|:--|:--|
-| ⚡ XP Engine | Rewrites the HUD badges and the HP/MP/XP panel with your real numbers | Every 6 hours, and on every push |
+| ⚡ XP Engine | Saves scoreboard, language and heatmap cards to `assets/`. The README does not show them any more: the red cards at the top do that job | Every 6 hours, and on every push |
 | 🐍 Snake | Creates the `output` branch with `snake.svg` | Daily |
 | 🎮 Adventure | Nothing until someone opens a game issue | On every game issue + comment |
 
@@ -191,10 +191,6 @@ fake. Fill those in first.
 
 ## 🔧 Troubleshooting
 
-**HUD badges never change** — the workflow needs write permissions (step 2), and
-the markers must be intact. Don't edit between `<!--START_SECTION:-->` and
-`<!--END_SECTION:-->`; the engine overwrites that region wholesale.
-
 **Game doesn't respond** — the workflow only fires on issues labelled `adventure`
 or titled with 🎮. Check the Actions tab for a skipped run.
 
@@ -205,10 +201,6 @@ real numbers.
 **Cards look stale after a run** — GitHub caches README images through its image
 proxy. The engine appends `?v=<timestamp>` to each `src` to defeat that, so a
 refresh should show the new numbers. Give it a minute.
-
-**Your name is wrong on the save-file card** — it defaults to your GitHub login.
-Set `PLAYER_NAME` / `PLAYER_CLASS` / `PLAYER_ORIGIN` in
-`.github/workflows/profile-stats.yml`.
 
 **Mermaid diagram shows as raw text** — GitHub only renders mermaid in `.md` files
 on github.com, not in some third-party viewers. Check on github.com itself.

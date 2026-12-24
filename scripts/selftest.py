@@ -105,7 +105,7 @@ print("streaks:", xp.streaks(days))
 # 7. marker replacement against the real README
 readme = os.path.join(os.path.dirname(__file__), "..", "README.md")
 text = open(readme, encoding="utf-8").read()
-for key in ("hud", "save", "cards"):
+for key in re.findall(r"<!--START_SECTION:(\w+)-->", text):  # only the sections the README still uses
     pat = re.compile(rf"(<!--START_SECTION:{key}-->)(.*?)(<!--END_SECTION:{key}-->)", re.DOTALL)
     if not pat.search(text):
         fail.append(f"README missing marker pair: {key}")
