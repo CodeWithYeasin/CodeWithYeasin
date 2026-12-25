@@ -6,6 +6,9 @@
   Two blocks update themselves every day through .github/workflows/profile-cards.yml:
   the cards at the top (SQUARES) and the Quest Log table (QUESTS). To change them,
   edit profile/config.json, not the blocks.
+
+  The red headings and buttons further down are drawn too: their words are under "rpg"
+  in profile/config.json. A stat bar is profile/cards/bar-1 to bar-20, one square per point.
 -->
 
 
@@ -38,21 +41,7 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=280&color=0:0D1117,35:4C1D95,70:7C3AED,100:FFB000&text=YEASIN.EXE&fontSize=64&fontColor=FFFFFF&fontAlign=50&fontAlignY=40&desc=%E2%97%86%20A%20CODING%20RPG%20IN%20PROGRESS%20%E2%97%86&descAlign=50&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
-
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=15&duration=3000&pause=900&color=FFB000&center=true&vCenter=true&width=900&height=64&lines=%E2%96%B6+PRESS+START;LOADING+SAVE+FILE...+%5B+OK+%5D;CLASS+%3A+ML+ARCHMAGE+%2F+FULL+STACK+ENGINEER;OBJECTIVE+%3A+SHIP+SOMETHING+THAT+MATTERS" alt="press start" />
-
-<br/>
-
-<img src="https://komarev.com/ghpvc/?username=CodeWithYeasin&label=PLAYERS%20MET&color=ffb000&style=for-the-badge" alt="visitors" />
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,25:FFB000,50:A78BFA,75:22D3EE,100:0D1117&height=3&section=header" width="100%" />
-
-</div>
-
-<div align="center">
-
-## ▶ `THIS PROFILE IS A GAME. GO PLAY IT.`
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-0-dark.svg?v=a149057d"><img src="profile/cards/act-0-light.svg?v=a149057d" alt="This profile is a game. Go play it." width="100%"></picture>
 
 **A real 3D driving game in your browser.** It's 3 am and my contribution graph is dark.
 Take a Dhaka CNG out, light it up square by square, and wake four districts before sunrise.
@@ -63,16 +52,14 @@ Everything you learn in there is true.
 </a>
 
 <a href="https://codewithyeasin.github.io/CodeWithYeasin/game/">
-<img src="https://img.shields.io/badge/%E2%96%B6%20PLAY%20NOW-YEASIN.EXE-FFB000?style=for-the-badge&labelColor=0D1117&logo=itchdotio&logoColor=FFB000" height="46" alt="play now" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-play-dark.svg?v=b6547163"><img src="profile/cards/button-play-light.svg?v=b6547163" alt="Play now: YEASIN.EXE" height="52"></picture>
 </a>
 
 `↑ ↓ ← →` or `WASD` to drive &nbsp;·&nbsp; `Space` to boost &nbsp;·&nbsp; works on phones too
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:FFB000,100:0D1117&height=3&section=header" width="100%" />
-
-## 🎮 `ACT I` — CHARACTER CREATION
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-1-dark.svg?v=3097d236"><img src="profile/cards/act-1-light.svg?v=3097d236" alt="ACT I: CHARACTER CREATION" width="100%"></picture>
 
 > The tutorial level was a `Hello, World` on a laptop that shut itself off whenever
 > the fan got tired. Which was often. I kept restarting it. That's basically the
@@ -94,16 +81,14 @@ Everything you learn in there is true.
 
 | STAT | | VALUE | WHAT IT MEANS IN PRACTICE |
 |:--|:--|:--|:--|
-| 🧠 **INT** | `████████████████░░░░` | **16** | Models, math, and reading papers I only half understand at first |
-| 🗡️ **DEX** | `███████████████░░░░░` | **15** | Shipping fast without breaking the build. Mostly. |
-| 🛡️ **CON** | `██████████████████░░` | **18** | Debugging stamina. I will outlast the bug. |
-| 🔮 **WIS** | `█████████████░░░░░░░` | **13** | Knowing which problem *not* to solve today |
-| 🎭 **CHA** | `██████████████░░░░░░` | **14** | Explaining a neural net to someone who did not ask |
-| 🍀 **LCK** | `███████░░░░░░░░░░░░░` | **07** | The demo works right up until someone important walks in |
+| 🧠&nbsp;**INT** | <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/bar-16-dark.svg?v=edf87749"><img src="profile/cards/bar-16-light.svg?v=edf87749" alt="16 out of 20" width="168"></picture> | **16** | Models, math, and reading papers I only half understand at first |
+| 🗡️&nbsp;**DEX** | <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/bar-15-dark.svg?v=1f925356"><img src="profile/cards/bar-15-light.svg?v=1f925356" alt="15 out of 20" width="168"></picture> | **15** | Shipping fast without breaking the build. Mostly. |
+| 🛡️&nbsp;**CON** | <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/bar-18-dark.svg?v=4b0e959d"><img src="profile/cards/bar-18-light.svg?v=4b0e959d" alt="18 out of 20" width="168"></picture> | **18** | Debugging stamina. I will outlast the bug. |
+| 🔮&nbsp;**WIS** | <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/bar-13-dark.svg?v=e0fb068e"><img src="profile/cards/bar-13-light.svg?v=e0fb068e" alt="13 out of 20" width="168"></picture> | **13** | Knowing which problem *not* to solve today |
+| 🎭&nbsp;**CHA** | <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/bar-14-dark.svg?v=450a25ed"><img src="profile/cards/bar-14-light.svg?v=450a25ed" alt="14 out of 20" width="168"></picture> | **14** | Explaining a neural net to someone who did not ask |
+| 🍀&nbsp;**LCK** | <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/bar-7-dark.svg?v=9c4809bd"><img src="profile/cards/bar-7-light.svg?v=9c4809bd" alt="7 out of 20" width="168"></picture> | **07** | The demo works right up until someone important walks in |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:A78BFA,100:0D1117&height=3&section=header" width="100%" />
-
-## 🌳 `ACT II` — THE SKILL TREE
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-2-dark.svg?v=5b84772b"><img src="profile/cards/act-2-light.svg?v=5b84772b" alt="ACT II: THE SKILL TREE" width="100%"></picture>
 
 Three branches, one mana pool. They overlap more than the course catalogue admits —
 **a model is just another attack surface.**
@@ -137,14 +122,15 @@ flowchart TD
     S4 -.->|ULTIMATE UNLOCK| ULT
     E5 -.->|ULTIMATE UNLOCK| ULT
 
-    classDef root fill:#0D1117,stroke:#FFB000,stroke-width:4px,color:#FFB000,font-weight:bold
-    classDef t1 fill:#4C1D95,stroke:#A78BFA,stroke-width:2px,color:#FFFFFF,font-weight:bold
-    classDef t2 fill:#7F1D1D,stroke:#F87171,stroke-width:2px,color:#FFFFFF,font-weight:bold
-    classDef t3 fill:#134E4A,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF,font-weight:bold
-    classDef done fill:#0D1117,stroke:#4ADE80,stroke-width:1px,color:#4ADE80
-    classDef active fill:#0D1117,stroke:#FFB000,stroke-width:2px,color:#FFB000,font-weight:bold
-    classDef locked fill:#0D1117,stroke:#3F3F46,stroke-width:1px,color:#71717A,stroke-dasharray: 4 4
-    classDef ult fill:#0D1117,stroke:#22D3EE,stroke-width:3px,color:#22D3EE,font-weight:bold
+    classDef root fill:#E1141A,stroke:#FF5A5E,stroke-width:4px,color:#FFFFFF,font-weight:bold
+    classDef t1 fill:#9A1218,stroke:#FF5A5E,stroke-width:2px,color:#FFFFFF,font-weight:bold
+    classDef t2 fill:#9A1218,stroke:#FF5A5E,stroke-width:2px,color:#FFFFFF,font-weight:bold
+    classDef t3 fill:#9A1218,stroke:#FF5A5E,stroke-width:2px,color:#FFFFFF,font-weight:bold
+    classDef done fill:#24100F,stroke:#9A1218,stroke-width:1px,color:#FBF3EC
+    classDef active fill:#5A0D12,stroke:#FF5A5E,stroke-width:2px,color:#FFFFFF,font-weight:bold
+    classDef locked fill:#140A0B,stroke:#5A3A3C,stroke-width:1px,color:#A98F8B,stroke-dasharray: 4 4
+    classDef ult fill:#140A0B,stroke:#FF5A5E,stroke-width:3px,color:#FF5A5E,font-weight:bold
+    linkStyle default stroke:#C2282D,stroke-width:1.5px
 ```
 
 <div align="center">
@@ -153,9 +139,7 @@ flowchart TD
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:4ADE80,100:0D1117&height=3&section=header" width="100%" />
-
-## 🎒 `ACT III` — INVENTORY
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-3-dark.svg?v=94118052"><img src="profile/cards/act-3-light.svg?v=94118052" alt="ACT III: INVENTORY" width="100%"></picture>
 
 The working tools are in the stack card near the top. These are the enchanted ones.
 
@@ -176,9 +160,7 @@ The working tools are in the stack card near the top. These are the enchanted on
    BAG OF HOLDING (Docker)             +∞  SAN   "works on my machine" → deprecated
 ```
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:22D3EE,100:0D1117&height=3&section=header" width="100%" />
-
-## 📜 `ACT IV` — QUEST LOG
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-4-dark.svg?v=15b96eeb"><img src="profile/cards/act-4-light.svg?v=15b96eeb" alt="ACT IV: QUEST LOG" width="100%"></picture>
 
 ### `⭐ MAIN QUESTS`
 
@@ -207,9 +189,7 @@ The working tools are in the stack card near the top. These are the enchanted on
 - [ ] Land an AI or security research internship — *reward: `+1200 XP`, new region unlocked*
 - [ ] Open-source a security tool that isn't just for me — *reward: `+800 XP`, `TITLE: Maintainer`*
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:F87171,100:0D1117&height=3&section=header" width="100%" />
-
-## 🐉 `ACT V` — BOSS FIGHTS
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-5-dark.svg?v=f40e30c6"><img src="profile/cards/act-5-light.svg?v=f40e30c6" alt="ACT V: BOSS FIGHTS" width="100%"></picture>
 
 Every one of these took more attempts than I'd like on record.
 
@@ -239,9 +219,7 @@ Every one of these took more attempts than I'd like on record.
 ╰────────────────────────────────────────────────────────────────────╯
 ```
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:FFB000,100:0D1117&height=3&section=header" width="100%" />
-
-## 🏆 `ACT VI` — ACHIEVEMENTS
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-6-dark.svg?v=6580c762"><img src="profile/cards/act-6-light.svg?v=6580c762" alt="ACT VI: ACHIEVEMENTS" width="100%"></picture>
 
 Unlocked the hard way. Rarity is honest, not flattering.
 
@@ -256,8 +234,6 @@ Unlocked the hard way. Rarity is honest, not flattering.
 | ☕ | **Sustained By Tea** | 1000+ cups logged, 0 regrets recorded | `common` |
 | 💀 | **Force Pushed To Main** | We do not speak of this achievement | `cursed` |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:A78BFA,100:0D1117&height=3&section=header" width="100%" />
-
 <!--
   🐍 THE GRIND — contribution snake. Needs .github/workflows/snake.yml to run
   once, then delete these two comment lines.
@@ -267,7 +243,7 @@ Unlocked the hard way. Rarity is honest, not flattering.
 </div>
 -->
 
-## 🕹️ `ACT VII` — SIDE QUEST: THE 3AM INCIDENT
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-7-dark.svg?v=81e997fb"><img src="profile/cards/act-7-light.svg?v=81e997fb" alt="ACT VII: SIDE QUEST: THE 3AM INCIDENT" width="100%"></picture>
 
 The driving game up top is the main campaign. This is the side quest: a text
 adventure that runs **entirely inside GitHub Issues**. Open an issue, pick a letter,
@@ -278,11 +254,11 @@ and a bot renders the next scene until you hit one of six endings. Two lives.
 ### `▶  START A NEW RUN`
 
 <a href="https://github.com/CodeWithYeasin/CodeWithYeasin/issues/new?template=play.yml&title=%F0%9F%8E%AE+New+run">
-<img src="https://img.shields.io/badge/%E2%96%B6%20NEW%20GAME-FFB000?style=for-the-badge&labelColor=0D1117&logoColor=white" alt="new game" height="42" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-new-game-dark.svg?v=42dc73b0"><img src="profile/cards/button-new-game-light.svg?v=42dc73b0" alt="New game" height="48"></picture>
 </a>
 &nbsp;
 <a href="https://github.com/CodeWithYeasin/CodeWithYeasin/issues?q=is%3Aissue+label%3Aadventure">
-<img src="https://img.shields.io/badge/%F0%9F%93%9C%20RUNS%20SO%20FAR-A78BFA?style=for-the-badge&labelColor=0D1117" alt="past runs" height="42" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-runs-dark.svg?v=5195aa67"><img src="profile/cards/button-runs-light.svg?v=5195aa67" alt="Past runs" height="48"></picture>
 </a>
 
 </div>
@@ -300,20 +276,18 @@ and a bot renders the next scene until you hit one of six endings. Two lives.
    ▸ pick a letter in the issue form and the bot takes it from there
 ```
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,50:22D3EE,100:0D1117&height=3&section=header" width="100%" />
-
-## 📡 `ACT VIII` — PARTY INVITE
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/act-8-dark.svg?v=72201f78"><img src="profile/cards/act-8-light.svg?v=72201f78" alt="ACT VIII: PARTY INVITE" width="100%"></picture>
 
 Recruiting for research collabs, internships, and open source raids.
 If you're building at the intersection of **AI and security**, [ping me](mailto:codewithyeasin@gmail.com).
 
 <div align="center">
 
-[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white&labelColor=0D1117)](https://x.com/CodeWithYeasin)
-[![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white&labelColor=0D1117)](https://medium.com/@codewithyeasin)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=0D1117)](https://www.youtube.com/channel/UCW6pRWGsCDE51qBhliPn4Ow)
-[![Behance](https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white&labelColor=0D1117)](https://www.behance.net/codewitarafat)
-[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white&labelColor=0D1117)](https://www.facebook.com/ya.yeasin.50)
+<a href="https://x.com/CodeWithYeasin"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-x-dark.svg?v=53c71b1a"><img src="profile/cards/button-x-light.svg?v=53c71b1a" alt="X" width="18%"></picture></a>
+<a href="https://medium.com/@codewithyeasin"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-medium-dark.svg?v=b7333e28"><img src="profile/cards/button-medium-light.svg?v=b7333e28" alt="Medium" width="18%"></picture></a>
+<a href="https://www.youtube.com/channel/UCW6pRWGsCDE51qBhliPn4Ow"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-youtube-dark.svg?v=5d68bde2"><img src="profile/cards/button-youtube-light.svg?v=5d68bde2" alt="YouTube" width="18%"></picture></a>
+<a href="https://www.behance.net/codewitarafat"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-behance-dark.svg?v=e7082549"><img src="profile/cards/button-behance-light.svg?v=e7082549" alt="Behance" width="18%"></picture></a>
+<a href="https://www.facebook.com/ya.yeasin.50"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/button-facebook-dark.svg?v=aede3965"><img src="profile/cards/button-facebook-light.svg?v=aede3965" alt="Facebook" width="18%"></picture></a>
 
 </div>
 
@@ -338,9 +312,9 @@ $ ./unlock --achievement "curious"
 ```
 
 <div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="dev quote" />
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&quoteColor=FBF3EC&backgroundColor=140A0B&authorColor=FF5A5E&symbolColor=E1141A&borderColor=2E1A1C" alt="dev quote" />
   <br/>
-  <img src="https://readme-jokes.vercel.app/api?theme=tokyonight&hideBorder" alt="joke" />
+  <img src="https://readme-jokes.vercel.app/api?hideBorder&bgColor=%23140A0B&textColor=%23FBF3EC&qColor=%23FF5A5E&aColor=%23FBF3EC" alt="joke" />
 </div>
 
 </details>
@@ -351,8 +325,8 @@ $ ./unlock --achievement "curious"
 
 `▸ YOU SCROLLED TO THE END. THAT'S RARE. STAR A REPO ON THE WAY OUT ⭐`
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=13&duration=2600&pause=1000&color=FFB000&center=true&vCenter=true&width=760&height=48&lines=SAVING...+DO+NOT+TURN+OFF+THE+CONSOLE;CONTINUE%3F+10...9...8...;THANKS+FOR+PLAYING." alt="game over" />
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=13&duration=2600&pause=1000&color=E1141A&center=true&vCenter=true&width=760&height=48&lines=SAVING...+DO+NOT+TURN+OFF+THE+CONSOLE;CONTINUE%3F+10...9...8...;THANKS+FOR+PLAYING." alt="game over" />
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=160&section=footer&color=0:FFB000,45:7C3AED,100:0D1117&text=%3C%20CONTINUE...%20%2F%3E&fontSize=24&fontColor=FFFFFF&fontAlign=50&fontAlignY=78&animation=twinkling" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=160&section=footer&color=0:E1141A,45:9A1218,100:5A0D12&text=CONTINUE...&fontSize=24&fontColor=FFFFFF&fontAlign=50&fontAlignY=78&animation=twinkling" width="100%" />
 
 </div>

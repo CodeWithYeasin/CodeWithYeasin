@@ -86,6 +86,30 @@
     { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/im.arafat_yeasin/" }
   ],
 
+  "rpg": {
+    "game": "THIS PROFILE IS A GAME. GO PLAY IT.",
+    "acts": [
+      "CHARACTER CREATION",
+      "THE SKILL TREE",
+      "INVENTORY",
+      "QUEST LOG",
+      "BOSS FIGHTS",
+      "ACHIEVEMENTS",
+      "SIDE QUEST: THE 3AM INCIDENT",
+      "PARTY INVITE"
+    ],
+    "buttons": [
+      { "id": "play", "label": "PLAY NOW · YEASIN.EXE", "icon": "play" },
+      { "id": "new-game", "label": "NEW GAME", "icon": "play" },
+      { "id": "runs", "label": "RUNS SO FAR", "icon": "log", "style": "outline" },
+      { "id": "x", "label": "X", "icon": "x", "style": "outline", "width": 230 },
+      { "id": "medium", "label": "Medium", "icon": "medium", "style": "outline", "width": 230 },
+      { "id": "youtube", "label": "YouTube", "icon": "youtube", "style": "outline", "width": 230 },
+      { "id": "behance", "label": "Behance", "icon": "behance", "style": "outline", "width": 230 },
+      { "id": "facebook", "label": "Facebook", "icon": "facebook", "style": "outline", "width": 230 }
+    ]
+  },
+
   "colors": {
     "light": {
       "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "text2": "#7A5E5A",

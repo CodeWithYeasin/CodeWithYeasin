@@ -113,6 +113,7 @@ your profile public.
 | Papers | Your public [ORCID](https://orcid.org/0009-0004-4686-4362) record | Add the paper to ORCID |
 | Quest Log | Papers, pinned repos, `quests` in `profile/config.json` | Nothing for repos and papers |
 | Name, role, about, stack, links | `profile/config.json` | Edit that file and push |
+| Act headings, buttons, all card colours | `rpg` and `colors` in `profile/config.json` | Edit that file and push |
 | ACT I, II, III, V, VI and the game | `README.md`, `game/content.js` | Edit by hand |
 
 A repo pushed in the last 45 days shows as IN PROGRESS in the Quest Log, after that as

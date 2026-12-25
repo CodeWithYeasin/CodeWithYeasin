@@ -1,6 +1,6 @@
 // Draws every profile card twice (light and dark) into profile/cards/ and writes two parts
 // of README.md: the cards at the top (between the SQUARES markers) and the Quest Log table
-// (between the QUESTS markers). Everything else in README.md is left exactly as it is.
+// (between the QUESTS markers). In the rest of README.md it only refreshes the ?v= of card links.
 //
 //   node profile/render.mjs            all cards, needs profile/data/github.json from fetch.mjs
 //   node profile/render.mjs header     only the named cards
@@ -128,6 +128,8 @@ const lineIcons = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   globe: '<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2.6 8.6h18.8M2.6 15.4h18.8"/></g>',
   paper: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+  play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  log: '<path d="M5 6h14M5 12h14M5 18h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
   box: '<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 };
 const linkIconSlug = { scholar: 'googlescholar', orcid: 'orcid', instagram: 'instagram', github: 'github', email: 'gmail', x: 'x', youtube: 'youtube', facebook: 'facebook', medium: 'medium', behance: 'behance' };
@@ -282,13 +284,13 @@ function sampleTag(w, t) {
   return `<g><rect x="${w - tw - 18}" y="16" width="${tw}" height="24" rx="6" class="l1"/><text x="${w - tw / 2 - 18}" y="32.5" font-size="13" text-anchor="middle" class="tx">${label}</text></g>`;
 }
 
-async function svgDoc({ w, h, t, css = '', body, label, sampleData = false }) {
+async function svgDoc({ w, h, t, css = '', body, label, sampleData = false, frame = true }) {
   const full = body + (sampleData ? sampleTag(w, t) : '');
   const fonts = await fontCss(full);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">` +
     `<title>${esc(label)}</title><style>${fonts}${baseCss(t)}${css}</style>` +
-    `<rect class="card" x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16"/>` +
+    (frame ? `<rect class="card" x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16"/>` : '') +
     full +
     `</svg>`
   );
@@ -796,6 +798,52 @@ async function footer(t) {
   return svgDoc({ w: W, h, t, css, body, label: 'git push origin main: Everything up-to-date' });
 }
 
+// ---------------------------------------------------------------- 10. the RPG part below the cards
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+// one heading per act. The squares on the right count how far down the page you are.
+async function actHead(t, name, n, total) {
+  const h = 108;
+  const css = '@keyframes pl{0%,60%,100%{opacity:1}30%{opacity:.3}}.pl{animation:pl 2.4s ease-in-out infinite}';
+  const tag = n ? `ACT ${ROMAN[n]}` : null;
+  const tw = tag ? textWidth(tag, 20) + 32 : 64;
+  let body = `<rect class="l3" x="${PAD}" y="33" width="${tw}" height="42" rx="9"/>`;
+  body += tag
+    ? `<text x="${PAD + tw / 2}" y="61" font-size="20" text-anchor="middle" class="b on">${tag}</text>`
+    : icon(null, PAD + 19, 41, 26, 'on', 'play');
+  body += `<text x="${PAD + tw + 24}" y="63" font-size="27" class="b">${esc(name)}</text>`;
+  const S = 18, P = 24, x0 = W - PAD - total * P + (P - S);
+  for (let k = 1; k <= total; k++) {
+    const cls = !n ? `l${1 + ((k - 1) % 4)}` : k < n ? 'l2' : k === n ? 'l4' : 'l0';
+    body += `<rect class="${!n || k === n ? 'pl ' : ''}${cls}" x="${x0 + (k - 1) * P}" y="45" width="${S}" height="${S}" rx="4"${n ? '' : ' ' + dl(k * 0.15)}/>`;
+  }
+  return svgDoc({ w: W, h, t, css: css + ON, body, label: tag ? `${tag}: ${name}` : name });
+}
+const ON = '.on{fill:#FFF7F2;color:#FFF7F2}';
+
+// a stat as 20 squares
+async function statBar(t, value) {
+  const S = 13, P = 16, w = 20 * P - (P - S), h = S;
+  let body = '';
+  for (let k = 0; k < 20; k++) {
+    const cls = k >= value ? 'l0' : k < value / 3 ? 'l2' : k < value - 2 ? 'l3' : 'l4';
+    body += `<rect class="${cls}" x="${k * P}" width="${S}" height="${S}" rx="3"/>`;
+  }
+  return svgDoc({ w, h, t, body, label: `${value} out of 20`, frame: false });
+}
+
+async function button(t, b) {
+  const h = 76, size = 21, solid = b.style !== 'outline';
+  const w = Math.round(b.width ?? 66 + textWidth(b.label, size) + 34);
+  const inner = 38 + textWidth(b.label, size), x = (w - inner) / 2;
+  const cls = solid ? 'on' : 'ic';
+  const body =
+    `<rect class="${solid ? 'l3' : 'l0'}" x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="14"${solid ? '' : ` stroke="${t.sq[3]}" stroke-width="2"`}/>` +
+    icon(linkIconSlug[b.icon] ?? null, x, (h - 26) / 2, 26, cls, b.icon) +
+    `<text x="${r2(x + 38)}" y="${h / 2 + 7.5}" font-size="${size}" class="b ${cls}">${esc(b.label)}</text>`;
+  return svgDoc({ w, h, t, css: ON, body, label: b.label, frame: false });
+}
+
 // ---------------------------------------------------------------- write everything
 if (!only.length) await rm(cardsDir, { recursive: true, force: true });
 await mkdir(cardsDir, { recursive: true });
@@ -830,14 +878,20 @@ for (const r of list) await both(`project-${slug(r.name)}`, (t) => projectCard(t
 const links = (config.links ?? []).slice(0, 6);
 for (const [i, l] of links.entries()) await both(`link-${slug(l.type || l.label)}`, (t) => linkCard(t, l, i));
 await both('footer', footer);
+const rpg = config.rpg ?? {};
+await both('act-0', (t) => actHead(t, rpg.game, 0, rpg.acts.length));
+for (const [i, name] of (rpg.acts ?? []).entries()) await both(`act-${i + 1}`, (t) => actHead(t, name, i + 1, rpg.acts.length));
+for (let v = 1; v <= 20; v++) await both(`bar-${v}`, (t) => statBar(t, v));
+for (const b of rpg.buttons ?? []) await both(`button-${b.id}`, (t) => button(t, b));
+
+// every card link in README.md gets the hash of its drawing, so GitHub never shows an old one
+const freshLinks = (text) => text.replace(/(profile\/cards\/)([a-z0-9-]+?)(-(?:dark|light)\.svg)(?:\?v=[0-9a-z]+)?/g, (m, a, name, b) => (written[name] ? `${a}${name}${b}?v=${written[name].v}` : m));
 
 // ---------------------------------------------------------------- partial run: bump ?v= and stop
 if (only.length) {
   const path = join(root, 'README.md');
   if (isSample && !Object.keys(written).length) process.exit(0);
-  let text = await readFile(path, 'utf8');
-  for (const [name, { v }] of Object.entries(written)) text = text.replace(new RegExp(`(cards/${name}-(?:dark|light)\\.svg\\?v=)[0-9a-f]+`, 'g'), `$1${v}`);
-  await writeFile(path, text);
+  await writeFile(path, freshLinks(await readFile(path, 'utf8')));
   console.log(`render: ${Object.keys(written).join(', ') || 'no matching card'}. Everything else left as it was.`);
   process.exit(0);
 }
@@ -910,6 +964,7 @@ if (readme.includes(QS) && readme.includes(QE)) {
   const table = ['| | QUEST | OBJECTIVE | REWARD | STATUS |', '|:--|:--|:--|:--|:--|', ...quests.map((q) => `| ${q.join(' | ')} |`)];
   readme = readme.slice(0, readme.indexOf(QS)) + [QS, '<!-- Drawn by profile/render.mjs from your papers, pinned repos and "quests" in profile/config.json. -->', '', ...table, '', QE].join('\n') + readme.slice(readme.indexOf(QE) + QE.length);
 }
+readme = freshLinks(readme);
 await writeFile(readmePath, eol === '\r\n' ? readme.replace(/\r?\n/g, '\r\n') : readme);
 
 // ---------------------------------------------------------------- local preview page
@@ -921,7 +976,8 @@ data.papers.forEach((_, i) => order.push(['100%', `paper-${i + 1}`]));
 if (picked.length) { order.push(['100%', 'projects']); orderOf(picked, 2, '49%', (r) => `project-${slug(r.name)}`); }
 order.push(['100%', 'stack'], ['49%', 'stats', 'languages'], ['100%', 'streak']);
 if (others.length) { order.push(['100%', 'more']); orderOf(others, 2, '49%', (r) => `project-${slug(r.name)}`); }
-order.push(['100%', 'footer']);
+order.push(['100%', 'footer'], ['100%', 'act-0'], ['34%', 'button-play']);
+(rpg.acts ?? []).forEach((_, i) => order.push(['100%', `act-${i + 1}`]));
 const col = (mode) =>
   order
     .map(([w, ...arr]) => {
